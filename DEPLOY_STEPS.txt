@@ -1,0 +1,22 @@
+KAVITA YADAV & HEMANT YADAV — ROYAL WEDDING CHRONICLE DEPLOY PACKAGE
+=====================================================================
+
+Included files:
+- index.html             (Complete Royal Wedding Chronicle with 5-chapter crossfading Indian classical x cinematic music engine, animated doors, timeline, venue route & WhatsApp Group QR)
+- whatsapp-group-pfp.jpg (Circular-crop-ready golden Ganesha medallion for your WhatsApp group PFP & link preview)
+
+BEFORE DEPLOYING:
+- Open index.html and replace YOUR_GROUP_INVITE_CODE in CONFIG.whatsappGroupLink with your real WhatsApp Group link.
+  Both the "Join WhatsApp Group" button and the QR code update automatically.
+
+MUSIC JOURNEY (Opt-In via "Wedding Melodies" control):
+- Opening Hero:       Shehnai & Tanpura with soft temple bells
+- Countdown:          Romantic Bansuri & soft piano
+- Celebrations:       Royal Santoor & gentle tabla pulse
+- Venue & Directions: Gentle Sitar ambience
+- Family & Closing:   Emotional cinematic strings & piano
+All chapters share the same Raag Yaman/Bhupali Tanpura root and courtyard reverb for natural 2.6s crossfades.
+
+DEPLOY FREE IN 30 SECONDS:
+- Netlify Drop: Drag and drop this unzipped folder to https://app.netlify.com/drop
+- GitHub Pages: Upload these files to a public repo and enable Settings -> Pages -> main / root.
