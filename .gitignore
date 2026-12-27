@@ -1,0 +1,8 @@
+# Reference videos (not used by the website)
+final.mp4
+Ref-opening.mp4
+
+# Temporary files
+_tmp_*
+.DS_Store
+Thumbs.db
