@@ -1161,67 +1161,6 @@
         inset 0 0 0 5px rgba(142, 31, 46, 0.24);
     }
 
-    /* Venue & Barat Route Closing Band — Vivid Floral Watercolor */
-    #venue {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      background-color: #F4F7FB;
-    }
-    #venue::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-image: url('assets/rsvp-bg.jpg');
-      background-size: cover;
-      background-position: center center;
-      background-repeat: no-repeat;
-      filter: saturate(1.36) contrast(1.11) brightness(1.01);
-    }
-    #venue::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background: radial-gradient(ellipse 56% 52% at 50% 42%, rgba(255, 252, 245, 0.44) 0%, rgba(242, 224, 218, 0.14) 55%, transparent 82%);
-    }
-    #venue > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* Arch-Crowned Porcelain Barat Route Card (Gold + Crimson Double Hairline) */
-    .route-card-wrap {
-      position: relative;
-      max-width: 540px;
-      margin: 0 auto;
-      filter: drop-shadow(0 22px 48px rgba(43, 62, 88, 0.18));
-    }
-    .route-card-crown {
-      display: block;
-      width: 100%;
-      height: 48px;
-      margin-bottom: -1px;
-    }
-    .route-card-body {
-      background: rgba(255, 254, 251, 0.97);
-      border-left: 1.5px solid rgba(182, 146, 73, 0.62);
-      border-right: 1.5px solid rgba(182, 146, 73, 0.62);
-      border-bottom: 1.5px solid rgba(182, 146, 73, 0.62);
-      border-radius: 0 0 22px 22px;
-      box-shadow:
-        inset 3px 0 0 rgba(255, 255, 255, 0.94),
-        inset -3px 0 0 rgba(255, 255, 255, 0.94),
-        inset 0 -3px 0 rgba(255, 255, 255, 0.94),
-        inset 4px 0 0 rgba(142, 31, 46, 0.20),
-        inset -4px 0 0 rgba(142, 31, 46, 0.20),
-        inset 0 -4px 0 rgba(142, 31, 46, 0.20);
-      overflow: hidden;
-    }
-
     /* Fast mobile tap response on interactive buttons */
     button, a[href], #portalStage {
       touch-action: manipulation;
@@ -2026,8 +1965,8 @@
       </div>
     </div>
 
-    <!-- 4C. Vivid Waterfront Blessing Quote Band (Ref-opening.mp4 river lantern art preserved!) -->
-    <div class="waterfront-band pt-14 pb-20 sm:pt-20 sm:pb-28 px-5 sm:px-8 relative">
+    <!-- 4C. Vivid Waterfront Blessing Quote Band (Closing Section) -->
+    <div id="blessings" class="waterfront-band pt-16 pb-24 sm:pt-24 sm:pb-32 px-5 sm:px-8 relative">
       <div class="deckle-divider" aria-hidden="true" style="transform: scaleY(-1);">
         <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
           <path d="M0,30 L45,16 L90,28 L138,14 L184,26 L232,12 L280,25 L328,15 L378,29 L426,13 L474,26 L522,14 L570,27 L618,12 L666,24 L714,15 L762,28 L810,13 L858,25 L906,14 L954,28 L1002,12 L1050,25 L1098,14 L1146,27 L1194,13 L1242,26 L1290,15 L1338,28 L1386,14 L1440,22 L1440,60 L0,60 Z" fill="#B4CEE8"/>
@@ -2064,89 +2003,10 @@
           <p class="font-sans-ed text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-[#8E1F2E] font-medium">
             ॥ शुभ विवाह · 26 January 2027 ॥
           </p>
+          <p class="mt-3 font-script text-4xl text-[#2B3E58]">Kavita &amp; Hemant</p>
         </div>
       </div>
     </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- 5. BARAT ROUTE & CEREMONIAL FOOTER (RSVP & WhatsApp sections removed) -->
-  <!-- ===================================================================== -->
-  <section id="venue" class="pt-16 pb-24 sm:pt-24 sm:pb-24 px-4 sm:px-8 relative">
-    <div class="route-card-wrap reveal">
-      <!-- Scalloped Mughal/Coastal Arch Crown Top -->
-      <svg class="route-card-crown" viewBox="0 0 500 50" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,50 C0,32 16,25 38,25 C58,25 74,14 112,14 C158,14 184,2 250,2 C316,2 342,14 388,14 C426,14 442,25 462,25 C484,25 500,32 500,50 Z" fill="rgba(255,254,251,0.97)"/>
-        <path d="M0,50 C0,32 16,25 38,25 C58,25 74,14 112,14 C158,14 184,2 250,2 C316,2 342,14 388,14 C426,14 442,25 462,25 C484,25 500,32 500,50" fill="none" stroke="rgba(182,146,73,0.65)" stroke-width="1.6"/>
-        <path d="M5,50 C5,35 19,29 40,29 C59,29 76,18 113,18 C159,18 185,6 250,6 C315,6 341,18 387,18 C424,18 441,29 460,29 C481,29 495,35 495,50" fill="none" stroke="rgba(142,31,46,0.28)" stroke-width="0.9"/>
-      </svg>
-
-      <div class="route-card-body">
-        <div class="px-6 sm:px-10 pt-2 pb-6 text-center">
-          <div class="inline-flex items-center gap-2 font-serif-ed text-base tracking-[0.22em] text-[#2B3E58]">
-            <span>K</span>
-            <span class="h-4 w-px bg-[#B69249]"></span>
-            <span>H</span>
-          </div>
-          <h2 class="mt-2 font-display text-2xl sm:text-3xl font-normal tracking-[0.22em] text-[#2B3E58]">BARAT ROUTE</h2>
-          <p class="mt-1 text-[#8E1F2E] text-[11px]" aria-hidden="true">♥</p>
-          <p class="mt-3 font-serif-ed text-lg sm:text-xl text-[#2B3E58]">
-            Dumara Centre <span class="text-[#8E1F2E] mx-1">→</span> Bhed, Siwan, Bihar
-          </p>
-          <p class="mt-1 font-sans-ed text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#5B708A]">
-            Tuesday, 26 January 2027 · 7:30 pm
-          </p>
-        </div>
-
-        <!-- Stylized Dotted Route Map Strip -->
-        <div class="bg-[#EAF2FA] border-t border-[#1E4388]/10 px-4 sm:px-6 pt-5 pb-6 relative overflow-hidden">
-          <svg viewBox="0 0 420 96" class="w-full h-24" aria-hidden="true">
-            <path d="M0 64 Q80 54 150 68 T300 60 T420 72 L420 96 L0 96 Z" fill="#D8E8F6" opacity="0.72"/>
-            <path d="M62 42 C125 68, 175 18, 214 38 S300 72, 358 34" fill="none" stroke="#1E4388" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.65"/>
-            <g transform="translate(62,38)">
-              <path d="M0 -14 C-5.5 -14 -9 -9.8 -9 -5.2 C-9 1.5 0 8 0 8 C0 8 9 1.5 9 -5.2 C9 -9.8 5.5 -14 0 -14Z" fill="#1E4388"/>
-              <circle cx="0" cy="-5.5" r="3" fill="#FFFFFF"/>
-            </g>
-            <g transform="translate(214,34)">
-              <circle cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#B69249" stroke-width="2"/>
-              <circle cx="0" cy="0" r="2.2" fill="#B69249"/>
-            </g>
-            <g transform="translate(358,30)">
-              <path d="M0 -14 C-5.5 -14 -9 -9.8 -9 -5.2 C-9 1.5 0 8 0 8 C0 8 9 1.5 9 -5.2 C9 -9.8 5.5 -14 0 -14Z" fill="#8E1F2E" stroke="#E5C57B" stroke-width="1"/>
-              <circle cx="0" cy="-5.5" r="3" fill="#FFFDF8"/>
-            </g>
-            <text x="62" y="64" text-anchor="middle" fill="#2B3E58" font-family="Montserrat, sans-serif" font-size="9" font-weight="600">Dumara Centre</text>
-            <text x="62" y="75" text-anchor="middle" fill="#677D97" font-family="Montserrat, sans-serif" font-size="7.5">Barat Departure</text>
-            <text x="214" y="57" text-anchor="middle" fill="#8B6B2E" font-family="Montserrat, sans-serif" font-size="8.5" font-weight="500">Siwan, Bihar</text>
-            <text x="358" y="56" text-anchor="middle" fill="#2B3E58" font-family="Montserrat, sans-serif" font-size="9" font-weight="600">Bhed Venue</text>
-            <text x="358" y="67" text-anchor="middle" fill="#677D97" font-family="Montserrat, sans-serif" font-size="7.5">Wedding Venue</text>
-          </svg>
-          <div class="mt-3 flex flex-wrap items-center justify-center gap-3">
-            <a id="directionsLink" href="https://www.google.com/maps/search/?api=1&query=Bhed%2C+Siwan%2C+Bihar" target="_blank" rel="noopener noreferrer" class="btn-cobalt px-5 py-2 rounded-full text-[10px] font-sans-ed font-semibold uppercase tracking-[0.18em] inline-flex items-center gap-1.5">
-              <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
-              <span>Get Directions</span>
-            </a>
-            <button id="copyVenueBtn" type="button" class="btn-porcelain px-5 py-2 rounded-full text-[10px] font-sans-ed font-semibold uppercase tracking-[0.18em] inline-flex items-center gap-1.5 cursor-pointer">
-              <i data-lucide="copy" class="w-3.5 h-3.5 text-[#B69249]"></i>
-              <span>Copy Route</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Ceremonial Footer Colophon -->
-    <footer class="max-w-xl mx-auto mt-14 pt-8 border-t border-[#1E4388]/12 text-center">
-      <div class="flex items-center justify-center gap-4" aria-hidden="true">
-        <span class="h-px w-12 bg-[#B69249]/65"></span>
-        <span class="font-hindi text-base text-[#8E1F2E]">॥ शुभ विवाह ॥</span>
-        <span class="h-px w-12 bg-[#B69249]/65"></span>
-      </div>
-      <p class="mt-3 font-script text-4xl text-[#2B3E58]">Kavita &amp; Hemant</p>
-      <p class="mt-1 font-sans-ed text-[10px] uppercase tracking-[0.26em] text-[#647890]">
-        24 – 27 January 2027 · Siwan, Bihar
-      </p>
-    </footer>
   </section>
 
   <!-- ===================================================================== -->
@@ -2379,8 +2239,8 @@
     const CHAPTER_META = {
       home:     { label: 'Shehnai & Tanpura',    key: 'shehnai' },
       families: { label: 'Bansuri & Piano',      key: 'bansuri' },
-      events:   { label: 'Santoor & Soft Tabla', key: 'santoor' },
-      venue:    { label: 'Cinematic Strings',    key: 'strings' }
+      events:    { label: 'Santoor & Soft Tabla', key: 'santoor' },
+      blessings: { label: 'Cinematic Strings',    key: 'strings' }
     };
 
     const RAAG = {
@@ -3055,7 +2915,7 @@
     // ---- SCROLL PROGRESS, SECTION MUSIC SPY & REVEALS ----
     function initScrollBehaviors() {
       const progress = document.getElementById('scrollProgress');
-      const sections = ['home', 'families', 'events', 'venue'].map(id => document.getElementById(id));
+      const sections = ['home', 'families', 'events', 'blessings'].map(id => document.getElementById(id));
       let scrollRaf = false;
       window.addEventListener('scroll', () => {
         if (scrollRaf) return;
@@ -3303,15 +3163,6 @@
       document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCeremonyModal(); });
       document.getElementById('modalIcsBtn').addEventListener('click', () => {
         if (activeCeremony) downloadICS(activeCeremony);
-      });
-
-      document.getElementById('copyVenueBtn').addEventListener('click', () => {
-        const text = `Barat From: ${CONFIG.baratFrom} -> To: ${CONFIG.baratTo}`;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => showToast('Barat route copied!')).catch(() => {});
-        } else {
-          showToast('Barat route copied!');
-        }
       });
     });
   </script>
