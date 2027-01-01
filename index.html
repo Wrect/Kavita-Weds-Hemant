@@ -1847,9 +1847,10 @@
   <!-- ===================================================================== -->
   <!-- FLOATING ROYAL-BLUE AUDIO CONTROL (Exact Ref-opening.mp4 FAB)         -->
   <!-- ===================================================================== -->
+  <audio id="bgMusic" src="assets/bg-music.mp3" loop preload="metadata" playsinline></audio>
   <div id="audioFabWrap" aria-label="Wedding music player">
-    <span id="audioLabelPill">Wedding Melodies</span>
-    <button id="audioToggleBtn" type="button" role="switch" aria-checked="false" aria-label="Toggle Wedding Melodies">
+    <span id="audioLabelPill">Wedding Melody</span>
+    <button id="audioToggleBtn" type="button" role="switch" aria-checked="false" aria-label="Toggle Wedding Melody">
       <i id="audioIcon" data-lucide="volume-x" class="w-5 h-5"></i>
     </button>
   </div>
@@ -2020,184 +2021,15 @@
     }
 
     // =========================================================================
-    // 4-CHAPTER ROYAL INDIAN INSTRUMENTAL CROSSFADING AUDIO ENGINE
-    // Shared Raag Bhupali / Yaman Root (C4/G4) + Courtyard Reverb
+    // BACKGROUND MUSIC PLAYER (Looping Acoustic Guitar Track · assets/bg-music.mp3)
     // =========================================================================
-    const CHAPTER_META = {
-      welcome:   { label: 'Shehnai & Tanpura',    key: 'shehnai' },
-      home:      { label: 'Shehnai & Tanpura',    key: 'shehnai' },
-      families:  { label: 'Bansuri & Piano',      key: 'bansuri' },
-      events:    { label: 'Santoor & Soft Tabla', key: 'santoor' },
-      blessings: { label: 'Cinematic Strings',    key: 'strings' }
-    };
-
-    const RAAG = {
-      Sa3: 130.81, Pa3: 196.00,
-      Sa4: 261.63, Re4: 293.66, Ga4: 329.63, Pa4: 392.00, Dha4: 440.00,
-      Sa5: 523.25, Re5: 587.33
-    };
-
-    let audioCtx = null, masterGain = null, reverbNode = null, chapterGains = {};
-    let schedulerTimer = null, musicOn = false, currentSectionId = 'home';
-    let sectionDebounce = null, stepCounter = 0;
-
-    function createCourtyardReverb(ctx) {
-      const rate = ctx.sampleRate;
-      const len = Math.floor(rate * 2.4);
-      const impulse = ctx.createBuffer(2, len, rate);
-      for (let ch = 0; ch < 2; ch++) {
-        const data = impulse.getChannelData(ch);
-        for (let i = 0; i < len; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.7) * 0.4;
-        }
-      }
-      const conv = ctx.createConvolver();
-      conv.buffer = impulse;
-      return conv;
-    }
-
-    function initAudioGraph() {
-      if (audioCtx) return;
-      const AC = window.AudioContext || window.webkitAudioContext;
-      audioCtx = new AC();
-      masterGain = audioCtx.createGain();
-      masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-      masterGain.connect(audioCtx.destination);
-      reverbNode = createCourtyardReverb(audioCtx);
-      const wet = audioCtx.createGain();
-      wet.gain.value = 0.46;
-      reverbNode.connect(wet);
-      wet.connect(masterGain);
-
-      ['shehnai', 'bansuri', 'santoor', 'strings'].forEach(k => {
-        const g = audioCtx.createGain();
-        g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-        g.connect(masterGain);
-        g.connect(reverbNode);
-        chapterGains[k] = g;
-      });
-
-      const droneBus = audioCtx.createGain();
-      droneBus.gain.value = 0.085;
-      droneBus.connect(masterGain);
-      droneBus.connect(reverbNode);
-      [RAAG.Sa3, RAAG.Pa3, RAAG.Sa4].forEach((freq, idx) => {
-        const osc = audioCtx.createOscillator();
-        const flt = audioCtx.createBiquadFilter();
-        const g = audioCtx.createGain();
-        osc.type = idx === 0 ? 'triangle' : 'sine';
-        osc.frequency.value = freq;
-        osc.detune.value = idx === 2 ? 3 : 0;
-        flt.type = 'lowpass';
-        flt.frequency.value = 460;
-        g.gain.value = idx === 0 ? 0.5 : 0.26;
-        osc.connect(flt); flt.connect(g); g.connect(droneBus);
-        osc.start();
-      });
-    }
+    const bgMusicEl = document.getElementById('bgMusic');
+    let musicOn = false, userMutedMusic = false, currentSectionId = 'home';
+    let sectionDebounce = null, fadeTimer = null;
+    const TARGET_VOL = 0.72;
 
     function crossfadeToChapter(sectionId) {
-      currentSectionId = CHAPTER_META[sectionId] ? sectionId : 'home';
-      updateMelodyUI();
-      if (!audioCtx || !musicOn) return;
-      const activeKey = CHAPTER_META[currentSectionId].key;
-      const now = audioCtx.currentTime;
-      Object.keys(chapterGains).forEach(k => {
-        const p = chapterGains[k].gain;
-        p.cancelScheduledValues(now);
-        p.setValueAtTime(Math.max(0.0001, p.value), now);
-        p.exponentialRampToValueAtTime(k === activeKey ? 0.85 : 0.0001, now + 2.4);
-      });
-    }
-
-    function playShehnaiNote(freq, dur, glideFrom) {
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator(), f = audioCtx.createBiquadFilter(), w = audioCtx.createBiquadFilter();
-      const lfo = audioCtx.createOscillator(), lg = audioCtx.createGain(), env = audioCtx.createGain();
-      osc.type = 'sawtooth';
-      if (glideFrom) { osc.frequency.setValueAtTime(glideFrom, now); osc.frequency.exponentialRampToValueAtTime(freq, now + 0.22); }
-      else osc.frequency.setValueAtTime(freq, now);
-      lfo.frequency.value = 5.1; lg.gain.value = 3; lfo.connect(lg); lg.connect(osc.frequency);
-      f.type = 'bandpass'; f.frequency.value = 1150; f.Q.value = 1.9;
-      w.type = 'lowpass'; w.frequency.value = 2100;
-      env.gain.setValueAtTime(0.0001, now);
-      env.gain.exponentialRampToValueAtTime(0.08, now + 0.35);
-      env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-      osc.connect(f); f.connect(w); w.connect(env); env.connect(chapterGains.shehnai);
-      osc.start(now); lfo.start(now); osc.stop(now + dur + 0.1); lfo.stop(now + dur + 0.1);
-    }
-
-    function playBansuriNote(freq, dur, glideFrom) {
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator(), flt = audioCtx.createBiquadFilter(), env = audioCtx.createGain();
-      osc.type = 'sine';
-      if (glideFrom) { osc.frequency.setValueAtTime(glideFrom, now); osc.frequency.exponentialRampToValueAtTime(freq, now + 0.18); }
-      else osc.frequency.setValueAtTime(freq, now);
-      flt.type = 'lowpass'; flt.frequency.value = 1750;
-      env.gain.setValueAtTime(0.0001, now);
-      env.gain.exponentialRampToValueAtTime(0.11, now + 0.42);
-      env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-      osc.connect(flt); flt.connect(env); env.connect(chapterGains.bansuri);
-      osc.start(now); osc.stop(now + dur + 0.1);
-    }
-
-    function playSantoorPluck(freq, delay) {
-      const now = audioCtx.currentTime + delay;
-      const osc = audioCtx.createOscillator(), env = audioCtx.createGain();
-      osc.type = 'triangle'; osc.frequency.value = freq;
-      env.gain.setValueAtTime(0.0001, now);
-      env.gain.exponentialRampToValueAtTime(0.085, now + 0.015);
-      env.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
-      osc.connect(env); env.connect(chapterGains.santoor);
-      osc.start(now); osc.stop(now + 1.6);
-    }
-
-    function playSoftPiano(freq, bus, dur, delay) {
-      const now = audioCtx.currentTime + delay;
-      const osc = audioCtx.createOscillator(), flt = audioCtx.createBiquadFilter(), env = audioCtx.createGain();
-      osc.type = 'triangle'; osc.frequency.value = freq;
-      flt.type = 'lowpass'; flt.frequency.setValueAtTime(1500, now); flt.frequency.exponentialRampToValueAtTime(420, now + dur);
-      env.gain.setValueAtTime(0.0001, now);
-      env.gain.exponentialRampToValueAtTime(0.068, now + 0.04);
-      env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-      osc.connect(flt); flt.connect(env); env.connect(bus);
-      osc.start(now); osc.stop(now + dur + 0.1);
-    }
-
-    function playStrings(freqs, dur) {
-      const now = audioCtx.currentTime;
-      freqs.forEach((freq, i) => {
-        const osc = audioCtx.createOscillator(), flt = audioCtx.createBiquadFilter(), env = audioCtx.createGain();
-        osc.type = 'sawtooth'; osc.frequency.value = freq; osc.detune.value = i % 2 === 0 ? -4 : 4;
-        flt.type = 'lowpass'; flt.frequency.value = 700;
-        env.gain.setValueAtTime(0.0001, now);
-        env.gain.exponentialRampToValueAtTime(0.035, now + 1.5);
-        env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-        osc.connect(flt); flt.connect(env); env.connect(chapterGains.strings);
-        osc.start(now); osc.stop(now + dur + 0.1);
-      });
-    }
-
-    const SHEHNAI_M = [RAAG.Sa4, RAAG.Ga4, RAAG.Pa4, RAAG.Dha4, RAAG.Pa4, RAAG.Ga4, RAAG.Re4, RAAG.Sa4];
-    const BANSURI_M = [RAAG.Pa4, RAAG.Dha4, RAAG.Sa5, RAAG.Re5, RAAG.Sa5, RAAG.Dha4, RAAG.Pa4, RAAG.Ga4];
-    const SANTOOR_M = [RAAG.Sa5, RAAG.Pa4, RAAG.Dha4, RAAG.Ga4, RAAG.Pa4, RAAG.Sa5, RAAG.Re5, RAAG.Sa5];
-    const CHORDS = [[RAAG.Sa3, RAAG.Pa3, RAAG.Ga4], [RAAG.Sa3, RAAG.Dha4 / 2, RAAG.Pa4], [RAAG.Sa3, RAAG.Pa3, RAAG.Re4], [RAAG.Sa3, RAAG.Pa3, RAAG.Sa4]];
-
-    function runMusicStep() {
-      if (!musicOn || !audioCtx) return;
-      const key = CHAPTER_META[currentSectionId].key;
-      const i = stepCounter % 8, prev = (stepCounter + 7) % 8;
-      if (key === 'shehnai' && stepCounter % 2 === 0) playShehnaiNote(SHEHNAI_M[i], 2.5, SHEHNAI_M[prev]);
-      else if (key === 'bansuri') {
-        if (stepCounter % 2 === 0) playBansuriNote(BANSURI_M[i], 2.7, BANSURI_M[prev]);
-        if (stepCounter % 3 === 0) { playSoftPiano(RAAG.Sa4, chapterGains.bansuri, 2.5, 0); playSoftPiano(RAAG.Ga4, chapterGains.bansuri, 2.3, 0.35); }
-      } else if (key === 'santoor') {
-        playSantoorPluck(SANTOOR_M[i], 0); playSantoorPluck(SANTOOR_M[(i + 2) % 8], 0.38);
-      } else if (key === 'strings') {
-        if (stepCounter % 3 === 0) playStrings(CHORDS[(stepCounter / 3) % CHORDS.length], 4.6);
-        playSoftPiano(BANSURI_M[i], chapterGains.strings, 2.3, 0.2);
-      }
-      stepCounter++;
+      currentSectionId = sectionId || 'home';
     }
 
     const ICON_VOL_ON = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
@@ -2208,44 +2040,64 @@
       const wrap = document.getElementById('audioFabWrap');
       const btn = document.getElementById('audioToggleBtn');
       const pill = document.getElementById('audioLabelPill');
-      const meta = CHAPTER_META[currentSectionId] || CHAPTER_META.home;
       btn.setAttribute('aria-checked', String(musicOn));
       wrap.classList.toggle('playing', musicOn);
       btn.classList.toggle('playing', musicOn);
-      pill.textContent = musicOn ? meta.label : 'Wedding Melodies';
+      pill.textContent = musicOn ? 'Playing Music' : 'Wedding Melody';
       if (lastAudioIconState !== musicOn) {
         btn.innerHTML = musicOn ? ICON_VOL_ON : ICON_VOL_OFF;
         lastAudioIconState = musicOn;
       }
     }
 
-    function startMusic() {
-      if (musicOn) return;
-      initAudioGraph();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      musicOn = true;
-      const now = audioCtx.currentTime;
-      masterGain.gain.cancelScheduledValues(now);
-      masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
-      masterGain.gain.exponentialRampToValueAtTime(0.62, now + 1.2);
-      crossfadeToChapter(currentSectionId);
-      runMusicStep();
-      clearInterval(schedulerTimer);
-      schedulerTimer = setInterval(runMusicStep, 1350);
-      updateMelodyUI();
+    function fadeAudioVolume(to, durationMs, onDone) {
+      if (!bgMusicEl) { if (onDone) onDone(); return; }
+      clearInterval(fadeTimer);
+      const from = bgMusicEl.volume;
+      const steps = 20;
+      const stepMs = Math.max(16, Math.round(durationMs / steps));
+      let n = 0;
+      fadeTimer = setInterval(() => {
+        n++;
+        const t = Math.min(1, n / steps);
+        bgMusicEl.volume = Math.max(0, Math.min(1, from + (to - from) * t));
+        if (t >= 1) {
+          clearInterval(fadeTimer);
+          if (onDone) onDone();
+        }
+      }, stepMs);
+    }
+
+    function startMusic(isAuto) {
+      if (!bgMusicEl || musicOn) return;
+      if (isAuto && userMutedMusic) return;
+      if (!isAuto) userMutedMusic = false;
+      bgMusicEl.volume = 0;
+      const playPromise = bgMusicEl.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise.then(() => {
+          musicOn = true;
+          updateMelodyUI();
+          fadeAudioVolume(TARGET_VOL, 1200);
+        }).catch(() => {
+          musicOn = false;
+          updateMelodyUI();
+        });
+      } else {
+        musicOn = true;
+        updateMelodyUI();
+        fadeAudioVolume(TARGET_VOL, 1200);
+      }
     }
 
     function stopMusic() {
-      if (!musicOn) return;
+      userMutedMusic = true;
+      if (!bgMusicEl || !musicOn) return;
       musicOn = false;
-      clearInterval(schedulerTimer);
-      if (audioCtx && masterGain) {
-        const now = audioCtx.currentTime;
-        masterGain.gain.cancelScheduledValues(now);
-        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
-        masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
-      }
       updateMelodyUI();
+      fadeAudioVolume(0, 650, () => {
+        if (!musicOn) bgMusicEl.pause();
+      });
     }
 
     // =========================================================================
@@ -2888,6 +2740,7 @@
       const overlay = document.getElementById('doorOverlay');
       if (floralDoorOpened || overlay.classList.contains('doors-opening')) return;
       if (floralDoorBurstFn) floralDoorBurstFn();
+      startMusic(true);
       // 1. Fade out captions & center seam immediately; both doors swing smoothly inward
       overlay.classList.add('doors-opening');
 
@@ -2931,8 +2784,8 @@
       document.getElementById('openDoorsBtn').addEventListener('click', openPalaceDoors);
 
       document.getElementById('audioToggleBtn').addEventListener('click', () => {
-        if (!musicOn) { startMusic(); showToast('Wedding Melodies ON'); }
-        else { stopMusic(); showToast('Wedding Melodies OFF'); }
+        if (!musicOn) { startMusic(false); showToast('Background Music ON'); }
+        else { stopMusic(); showToast('Background Music OFF'); }
       });
 
       document.body.addEventListener('click', e => {
