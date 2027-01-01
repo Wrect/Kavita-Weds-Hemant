@@ -120,7 +120,7 @@
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 1.0s cubic-bezier(0.22, 1, 0.36, 1);
     }
     #doorOverlay.doors-fadeout {
       opacity: 0;
@@ -140,14 +140,14 @@
       left: 50%;
       width: max(100vw, calc(100svh * (16 / 9)));
       height: max(100svh, calc(100vw * (9 / 16)));
-      transform: translate(-50%, -50%) scale(1);
-      /* Dead center of the glowing courtyard walkway inside the archway */
+      transform: translate(-50%, -50%) scale(1) translateZ(0);
+      /* Dead center of the archway opening / couple portrait */
       transform-origin: 50% 59%;
       will-change: transform;
-      transition: transform 2.15s cubic-bezier(0.36, 0.04, 0.24, 1);
+      transition: transform 1.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
     #doorOverlay.doors-dolly .portal-frame {
-      transform: translate(-50%, -50%) scale(3.25);
+      transform: translate(-50%, -50%) scale(2.35) translateZ(0);
     }
 
     /* ===================================================================== */
@@ -174,12 +174,12 @@
       background-size: cover;
       background-position: center bottom;
       background-repeat: no-repeat;
-      transform: scale(1.06);
-      transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: scale(1.04) translateZ(0);
+      transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
     body.welcome-revealed #welcome::before {
-      transform: scale(1);
+      transform: scale(1) translateZ(0);
     }
     /* Subtle sky readability veil + soft bottom ivory melt straight into #home */
     #welcome::after {
@@ -247,7 +247,12 @@
         rgba(255, 166, 62, 0.14) 55%,
         rgba(255, 166, 62, 0) 80%);
       animation: thresholdFlicker 2.1s ease-in-out infinite alternate;
+      transition: opacity 0.4s ease;
       z-index: 5;
+    }
+    #doorOverlay.doors-opening .portal-diya-shimmer {
+      animation: none;
+      opacity: 0;
     }
     @keyframes thresholdFlicker {
       0%   { opacity: 0.55; transform: scaleY(0.95); }
@@ -283,14 +288,12 @@
       object-fit: cover;
       object-position: 50% 66%;
       display: block;
-      transform: scale(1.16);
-      filter: brightness(0.92) saturate(1.06);
-      transition: transform 2.1s cubic-bezier(0.22, 1, 0.36, 1) 0.22s, filter 1.6s ease 0.22s;
-      will-change: transform, filter;
+      transform: scale(1.14) translateZ(0);
+      transition: transform 1.85s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+      will-change: transform;
     }
     #doorOverlay.doors-opening .portal-interior-img {
-      transform: scale(1.02);
-      filter: brightness(1.04) saturate(1.08);
+      transform: scale(1.02) translateZ(0);
     }
     /* Subtle recessed stone-jamb depth shadow so portrait sits inside the arch */
     .portal-interior-portrait::after {
@@ -331,33 +334,33 @@
       overflow: hidden;
       z-index: 4;
       background-color: #EFE9DC;
-      will-change: transform, filter;
+      will-change: transform;
       backface-visibility: hidden;
       transition:
-        transform 1.65s cubic-bezier(0.36, 0.04, 0.20, 1) 0.28s,
-        filter 1.65s ease 0.28s;
+        transform 1.45s cubic-bezier(0.25, 0.1, 0.25, 1) 0.12s,
+        border-color 0.25s ease;
     }
     .haveli-door-left {
       left: 0;
       transform-origin: left center;
       transform: rotateY(0deg);
       box-shadow: inset -6px 0 14px rgba(108, 82, 42, 0.16);
-      border-right: 1px solid rgba(182, 146, 73, 0.72);
+      border-right: 1px solid rgba(182, 146, 73, 0.55);
     }
     .haveli-door-right {
       right: 0;
       transform-origin: right center;
       transform: rotateY(0deg);
       box-shadow: inset 6px 0 14px rgba(108, 82, 42, 0.16);
-      border-left: 1px solid rgba(182, 146, 73, 0.72);
+      border-left: 1px solid rgba(182, 146, 73, 0.55);
     }
     #doorOverlay.doors-opening .haveli-door-left {
-      transform: rotateY(80deg);
-      filter: brightness(0.86);
+      transform: rotateY(84deg);
+      border-right-color: transparent;
     }
     #doorOverlay.doors-opening .haveli-door-right {
-      transform: rotateY(-80deg);
-      filter: brightness(0.86);
+      transform: rotateY(-84deg);
+      border-left-color: transparent;
     }
 
     .haveli-door-img {
@@ -388,12 +391,15 @@
       z-index: 6;
       pointer-events: none;
       animation: seamGlow 2.8s ease-in-out infinite;
-      transition: opacity 0.25s ease 0.22s;
+      transition: opacity 0.2s ease, visibility 0s linear 0.2s;
     }
     #doorOverlay.doors-opening .door-light-seam {
+      animation: none;
       opacity: 0;
+      visibility: hidden;
+      box-shadow: none;
     }
-    #doorOverlay:hover .door-light-seam {
+    #doorOverlay:not(.doors-opening):hover .door-light-seam {
       box-shadow: 0 0 26px 6px rgba(255, 210, 114, 0.92);
     }
     @keyframes seamGlow {
@@ -2659,19 +2665,20 @@
         const dt = Math.min(0.05, Math.max(0.008, (ts - lastTs) / 1000));
         lastTs = ts; elapsed += dt;
 
-        const useShadow = window.innerWidth >= 640;
-        if (doorState && doorOverlay && doorOverlay.style.display !== 'none') {
+        const doorVisible = doorOverlay && doorOverlay.style.display !== 'none';
+        const useShadow = window.innerWidth >= 640 && !doorVisible;
+        if (doorState && doorVisible) {
           if (doorState.burstActive) doorState.burstAge += dt;
-          stepLayer(doorState, dt, elapsed, { shadow: useShadow });
-        } else if (doorState && doorOverlay && doorOverlay.style.display === 'none') {
+          stepLayer(doorState, dt, elapsed, { shadow: false });
+        } else if (doorState && !doorVisible) {
           doorState.ctx.clearRect(0, 0, doorState.w, doorState.h);
           doorState = null;
         }
 
-        if (heroInView && heroState) {
+        if (!doorVisible && heroInView && heroState) {
           stepLayer(heroState, dt, elapsed, { shadow: useShadow });
         }
-        if (edgeState && parseFloat(edgeCanvas.style.opacity || '0') > 0.02) {
+        if (!doorVisible && edgeState && parseFloat(edgeCanvas.style.opacity || '0') > 0.02) {
           stepLayer(edgeState, dt, elapsed, { shadow: false, edgeMode: true });
         }
       }
@@ -2865,17 +2872,15 @@
       const overlay = document.getElementById('doorOverlay');
       if (floralDoorOpened || overlay.classList.contains('doors-opening')) return;
       if (floralDoorBurstFn) floralDoorBurstFn();
-      // 1. Fade out captions immediately; both wooden doors swing wide inward at 0.28s
+      // 1. Fade out captions & center seam immediately; both doors swing smoothly inward
       overlay.classList.add('doors-opening');
-      document.body.classList.remove('doors-locked');
 
-      // 2. Start deep cinematic camera dolly-in straight through the open archway
-      //    overlapping smoothly with the second half of the inward door swing
+      // 2. Glide camera gently forward into the archway & couple portrait in one fluid motion
       setTimeout(() => {
         overlay.classList.add('doors-dolly');
-      }, 780);
+      }, 420);
 
-      // 3. Crossfade into #welcome (always scrolled to top 0,0!) right as the camera arrives inside the glowing courtyard
+      // 3. Crossfade smoothly into #welcome (always scrolled to top 0,0) and unlock scroll after fade finishes
       let faded = false;
       function beginReveal() {
         if (faded) return;
@@ -2883,10 +2888,13 @@
         window.scrollTo({ top: 0, behavior: 'auto' });
         document.body.classList.add('welcome-revealed', 'hero-revealing');
         overlay.classList.add('doors-fadeout');
-        setTimeout(() => { overlay.style.display = 'none'; }, 960);
+        setTimeout(() => {
+          overlay.style.display = 'none';
+          document.body.classList.remove('doors-locked');
+        }, 1050);
       }
 
-      setTimeout(beginReveal, 2050);
+      setTimeout(beginReveal, 1380);
     }
 
     // ---- INITIALIZE ----
