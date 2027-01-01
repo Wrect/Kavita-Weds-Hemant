@@ -268,13 +268,50 @@
       pointer-events: none;
     }
 
+    /* Couple Portrait Revealed Directly INSIDE the Opening Doorway */
+    .portal-interior-portrait {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      background-color: #24385D;
+      pointer-events: none;
+    }
+    .portal-interior-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 66%;
+      display: block;
+      transform: scale(1.16);
+      filter: brightness(0.92) saturate(1.06);
+      transition: transform 2.1s cubic-bezier(0.22, 1, 0.36, 1) 0.22s, filter 1.6s ease 0.22s;
+      will-change: transform, filter;
+    }
+    #doorOverlay.doors-opening .portal-interior-img {
+      transform: scale(1.02);
+      filter: brightness(1.04) saturate(1.08);
+    }
+    /* Subtle recessed stone-jamb depth shadow so portrait sits inside the arch */
+    .portal-interior-portrait::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      box-shadow:
+        inset 0 18px 26px -10px rgba(24, 34, 56, 0.42),
+        inset 0 -14px 20px -10px rgba(58, 42, 22, 0.30),
+        inset 12px 0 18px -8px rgba(42, 32, 18, 0.34),
+        inset -12px 0 18px -8px rgba(42, 32, 18, 0.34);
+      pointer-events: none;
+    }
+
     /* Warm golden courtyard glow blooming subtly as doors swing inward */
     .portal-courtyard-glow {
       position: absolute;
       inset: -4% -6%;
       background: radial-gradient(ellipse 55% 65% at 50% 58%,
-        rgba(255, 224, 146, 0.42) 0%,
-        rgba(255, 184, 88, 0.16) 52%,
+        rgba(255, 224, 146, 0.24) 0%,
+        rgba(255, 184, 88, 0.08) 52%,
         rgba(255, 184, 88, 0) 78%);
       opacity: 0;
       pointer-events: none;
@@ -1199,16 +1236,21 @@
         <!-- Subtle alive candlelight shimmer along the 9 threshold diyas -->
         <div class="portal-diya-shimmer" aria-hidden="true"></div>
 
-        <!-- Exact doorway opening inside the carved lintel, marigold jambs, and diyas -->
+        <!-- Exact doorway opening inside the carved lintel, floral garlands, and diyas -->
         <div class="portal-doorway" aria-hidden="true">
+          <!-- Couple portrait visible directly INSIDE the opening doors -->
+          <div class="portal-interior-portrait">
+            <img src="assets/welcome-couple-bg.jpg" alt="" class="portal-interior-img" decoding="async" />
+          </div>
+
           <div class="portal-courtyard-glow"></div>
 
-          <!-- Left Antique Dark-Wood Floral Haveli Door Leaf (swings inward) -->
+          <!-- Left Ivory/Powder-Blue/Gold Floral Palace Door Leaf (swings inward) -->
           <div class="haveli-door haveli-door-left">
             <img src="assets/gate-door-left.jpg" alt="" class="haveli-door-img" decoding="async" />
           </div>
 
-          <!-- Right Antique Dark-Wood Floral Haveli Door Leaf (mirrored, swings inward) -->
+          <!-- Right Ivory/Powder-Blue/Gold Floral Palace Door Leaf (mirrored, swings inward) -->
           <div class="haveli-door haveli-door-right">
             <img src="assets/gate-door-left.jpg" alt="" class="haveli-door-img" decoding="async" />
           </div>
