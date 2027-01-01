@@ -25,7 +25,9 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
 
-  <link rel="preload" as="image" href="assets/door-royal-left.jpg" />
+  <link rel="preload" as="image" href="assets/gate-portal.jpg" />
+  <link rel="preload" as="image" href="assets/gate-door-left.jpg" />
+  <link rel="preload" as="image" href="assets/welcome-couple-bg.jpg" />
   <link rel="preload" as="image" href="assets/hero-arch-bg.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -104,8 +106,8 @@
     }
 
     /* ===================================================================== */
-    /* 1. FULL-VIEWPORT PHOTOREALISTIC ROYAL PALACE DOUBLE DOORS             */
-    /*    (final.mp4 grand entrance mechanic + Ref-opening.mp4 light theme)  */
+    /* 1. TEMPLATE-MATCHED TWILIGHT HAVELI GATE OPENING                      */
+    /*    (Exact copy of final_wedding_invitation_template.mp4 first 10s)    */
     /* ===================================================================== */
     #doorOverlay {
       position: fixed;
@@ -114,479 +116,315 @@
       height: 100svh;
       z-index: 55;
       overflow: hidden;
-      background: #F4EFE6;
+      background: #E2E7EB;
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
-      transition: opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #doorOverlay.doors-opening {
-      background: transparent;
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     }
     #doorOverlay.doors-fadeout {
       opacity: 0;
       pointer-events: none;
     }
 
-    /* Warm Champagne-Ivory Sunlight Shaft Flowing Out As Royal Doors Part */
-    #doorSunGlow {
+    /* Full-bleed aspect-locked 16:9 portal stage so doors lock to archway
+       on EVERY screen size (laptop 16:9/16:10, tablet, and mobile 9:16) */
+    .portal-stage {
       position: absolute;
-      inset: -8% -20%;
-      z-index: 2;
-      pointer-events: none;
-      opacity: 0;
-      transform: scaleX(0.32);
-      background:
-        radial-gradient(ellipse 40% 82% at 50% 50%,
-          rgba(255, 251, 232, 0.95) 0%,
-          rgba(252, 234, 182, 0.56) 34%,
-          rgba(232, 168, 152, 0.16) 62%,
-          rgba(255, 252, 245, 0) 84%);
-      will-change: transform, opacity;
+      inset: 0;
+      overflow: hidden;
     }
-    #doorOverlay.doors-opening #doorSunGlow {
-      animation: royalLightBloom 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .portal-frame {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100vw, calc(100svh * (16 / 9)));
+      height: max(100svh, calc(100vw * (9 / 16)));
+      transform: translate(-50%, -50%) scale(1);
+      /* Dead center of the glowing courtyard walkway inside the archway */
+      transform-origin: 50% 59%;
+      will-change: transform;
+      transition: transform 2.15s cubic-bezier(0.36, 0.04, 0.24, 1);
     }
-    @keyframes royalLightBloom {
-      0%   { opacity: 0;    transform: scaleX(0.30); }
-      18%  { opacity: 0.92; transform: scaleX(0.75); }
-      52%  { opacity: 0.68; transform: scaleX(1.55); }
-      100% { opacity: 0;    transform: scaleX(2.35); }
+    #doorOverlay.doors-dolly .portal-frame {
+      transform: translate(-50%, -50%) scale(3.25);
     }
 
-    /* Soft Golden Sunlit Veil That Dissolves Right Into #home As Doors Swing Open */
-    .door-hallway-bg {
+    /* ===================================================================== */
+    /* 1B. OPENING WELCOME PORTRAIT — LAKESIDE PALACE ARCHWAY (Template)     */
+    /* ===================================================================== */
+    #welcome {
+      position: relative;
+      isolation: isolate;
+      min-height: 100svh;
+      background-color: #24385D;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+    #welcome::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: url('assets/welcome-couple-bg.jpg');
+      background-size: cover;
+      background-position: center bottom;
+      background-repeat: no-repeat;
+      transform: scale(1.06);
+      transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    body.welcome-revealed #welcome::before {
+      transform: scale(1);
+    }
+    /* Subtle sky readability veil + soft bottom ivory melt straight into #home */
+    #welcome::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg,
+          rgba(18, 30, 58, 0.30) 0%,
+          rgba(18, 30, 58, 0.06) 38%,
+          rgba(247, 246, 243, 0) 72%,
+          rgba(247, 246, 243, 0.86) 92%,
+          #F7F6F3 100%);
+    }
+    .welcome-sky-copy {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: clamp(58px, 11vh, 110px) 20px 0;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+    }
+    body.welcome-revealed .welcome-sky-copy {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .welcome-name-script {
+      font-family: 'Alex Brush', 'Great Vibes', Georgia, serif;
+      font-weight: 400;
+      color: #FFFBF2;
+      text-shadow: 0 3px 18px rgba(14, 24, 48, 0.62);
+      line-height: 1.02;
+    }
+    .welcome-scroll-cue {
+      position: relative;
+      z-index: 2;
+      padding-bottom: clamp(16px, 2.8vh, 28px);
+      text-align: center;
+    }
+
+    .portal-bg-img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
+      display: block;
       object-fit: cover;
-      object-position: center 52%;
-      transform: scale(1.03);
-      opacity: 0;
-      filter: brightness(1.08) saturate(0.9);
-      transition: opacity 0.55s ease, transform 1.6s cubic-bezier(0.22, 0.1, 0.2, 1);
-      z-index: 1;
       pointer-events: none;
-    }
-    #doorOverlay.doors-opening .door-hallway-bg {
-      opacity: 0;
-      transform: scale(1.16);
+      user-select: none;
     }
 
-    .hallway-glow {
+    /* Subtle warm candlelight shimmer across the 9 threshold diyas */
+    .portal-diya-shimmer {
       position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 60% 70% at 50% 48%, rgba(255, 250, 232, 0.55) 0%, rgba(255, 252, 244, 0) 70%);
+      left: 34.5%;
+      top: 81.5%;
+      width: 31%;
+      height: 6.5%;
       pointer-events: none;
+      background: radial-gradient(ellipse 50% 55% at 50% 60%,
+        rgba(255, 206, 112, 0.34) 0%,
+        rgba(255, 166, 62, 0.14) 55%,
+        rgba(255, 166, 62, 0) 80%);
+      animation: thresholdFlicker 2.1s ease-in-out infinite alternate;
+      z-index: 5;
+    }
+    @keyframes thresholdFlicker {
+      0%   { opacity: 0.55; transform: scaleY(0.95); }
+      45%  { opacity: 0.92; transform: scaleY(1.06); }
+      100% { opacity: 0.68; transform: scaleY(0.99); }
+    }
+
+    /* Exact Doorway Opening Inside the Cream-Ivory Arch & Floral Garlands */
+    .portal-doorway {
+      position: absolute;
+      left: 38.05%;
+      top: 36.2%;
+      width: 23.90%;
+      height: 46.2%;
+      perspective: 1100px;
+      perspective-origin: 50% 50%;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Warm golden courtyard glow blooming subtly as doors swing inward */
+    .portal-courtyard-glow {
+      position: absolute;
+      inset: -4% -6%;
+      background: radial-gradient(ellipse 55% 65% at 50% 58%,
+        rgba(255, 224, 146, 0.42) 0%,
+        rgba(255, 184, 88, 0.16) 52%,
+        rgba(255, 184, 88, 0) 78%);
       opacity: 0;
-      transition: opacity 0.7s ease;
+      pointer-events: none;
+      transition: opacity 1.15s ease 0.25s;
       z-index: 2;
     }
-    #doorOverlay.doors-opening .hallway-glow {
-      opacity: 0;
+    #doorOverlay.doors-opening .portal-courtyard-glow {
+      opacity: 1;
     }
 
-    /* Massive Full-Boundary 3D Carved Royal Doors (edge-to-edge!) */
-    .door-stage-full {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 3;
-      overflow: hidden;
-    }
-
-    .palace-door {
+    /* Twin Ivory, Powder-Blue & Gold Floral Palace Door Leaves (swing INWARD) */
+    .haveli-door {
       position: absolute;
       top: 0;
       bottom: 0;
       width: 50%;
-      z-index: 4;
       overflow: hidden;
+      z-index: 4;
+      background-color: #EFE9DC;
       will-change: transform, filter;
-      background-color: #EFE7D8;
-      /* Slow, weighted royal palace door swing — responsive yet regal */
-      transition: transform 2.05s cubic-bezier(0.32, 0.04, 0.20, 1), filter 2.05s ease;
+      backface-visibility: hidden;
+      transition:
+        transform 1.65s cubic-bezier(0.36, 0.04, 0.20, 1) 0.28s,
+        filter 1.65s ease 0.28s;
     }
-    .palace-door-left {
+    .haveli-door-left {
       left: 0;
       transform-origin: left center;
-      transform: perspective(2000px) rotateY(0deg);
-      box-shadow: inset -18px 0 34px rgba(102, 74, 30, 0.18), inset 14px 0 28px rgba(255, 252, 244, 0.25);
-      border-right: 1px solid rgba(182, 146, 73, 0.68);
+      transform: rotateY(0deg);
+      box-shadow: inset -6px 0 14px rgba(108, 82, 42, 0.16);
+      border-right: 1px solid rgba(182, 146, 73, 0.72);
     }
-    .palace-door-right {
+    .haveli-door-right {
       right: 0;
       transform-origin: right center;
-      transform: perspective(2000px) rotateY(0deg);
-      box-shadow: inset 18px 0 34px rgba(102, 74, 30, 0.18), inset -14px 0 28px rgba(255, 252, 244, 0.25);
-      border-left: 1px solid rgba(182, 146, 73, 0.68);
+      transform: rotateY(0deg);
+      box-shadow: inset 6px 0 14px rgba(108, 82, 42, 0.16);
+      border-left: 1px solid rgba(182, 146, 73, 0.72);
     }
-    #doorOverlay.doors-opening .palace-door-left {
-      transform: perspective(2000px) rotateY(88deg);
-      filter: brightness(0.78);
-      opacity: 0.94;
+    #doorOverlay.doors-opening .haveli-door-left {
+      transform: rotateY(80deg);
+      filter: brightness(0.86);
     }
-    #doorOverlay.doors-opening .palace-door-right {
-      transform: perspective(2000px) rotateY(-88deg);
-      filter: brightness(0.78);
-      opacity: 0.94;
+    #doorOverlay.doors-opening .haveli-door-right {
+      transform: rotateY(-80deg);
+      filter: brightness(0.86);
     }
 
-    .door-photo {
+    .haveli-door-img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: 92% center;
+      object-fit: fill;
       display: block;
-      filter: brightness(1.01) contrast(1.02);
       pointer-events: none;
     }
-    .palace-door-right .door-photo {
+    .haveli-door-right .haveli-door-img {
       transform: scaleX(-1);
     }
-    /* Subtle golden vignette depth molding on outer edges of each massive door */
-    .door-bevel-tint {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(180deg, rgba(255, 250, 238, 0.14) 0%, transparent 18%, transparent 82%, rgba(96, 68, 28, 0.16) 100%);
-      pointer-events: none;
-    }
 
-    /* Full-Height Glowing Sunlit Seam Down the Center */
+    /* Warm Vertical Golden Light Seam Down Center Between Both Doors */
     .door-light-seam {
       position: absolute;
       top: 0;
       bottom: 0;
       left: 50%;
-      width: 8px;
+      width: 5px;
       transform: translateX(-50%);
-      background: linear-gradient(180deg, rgba(255, 246, 214, 0.18) 0%, rgba(255, 242, 192, 0.95) 45%, rgba(255, 242, 192, 0.95) 75%, rgba(255, 232, 154, 0.72) 100%);
-      box-shadow: 0 0 28px 6px rgba(244, 210, 124, 0.68);
+      background: linear-gradient(180deg,
+        rgba(255, 232, 162, 0.32) 0%,
+        rgba(255, 236, 174, 0.96) 44%,
+        rgba(255, 216, 126, 0.98) 78%,
+        rgba(255, 238, 178, 0.85) 100%);
+      box-shadow: 0 0 18px 4px rgba(255, 198, 92, 0.72);
       z-index: 6;
       pointer-events: none;
-      animation: seamGlow 3.1s ease-in-out infinite;
-      transition: opacity 0.35s ease;
+      animation: seamGlow 2.8s ease-in-out infinite;
+      transition: opacity 0.25s ease 0.22s;
     }
     #doorOverlay.doors-opening .door-light-seam {
       opacity: 0;
     }
     #doorOverlay:hover .door-light-seam {
-      box-shadow: 0 0 38px 9px rgba(246, 214, 134, 0.85);
+      box-shadow: 0 0 26px 6px rgba(255, 210, 114, 0.92);
     }
     @keyframes seamGlow {
-      0%, 100% { opacity: 0.68; }
+      0%, 100% { opacity: 0.72; }
       50% { opacity: 1; }
     }
 
-    /* Royal Carved Side Pilasters Framing Entire Left & Right Viewport Edges */
-    .door-edge-pilaster {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: clamp(16px, 2.2vw, 34px);
-      background:
-        repeating-linear-gradient(180deg, rgba(182, 146, 73, 0.12) 0px, rgba(182, 146, 73, 0.12) 2px, transparent 2px, transparent 36px),
-        linear-gradient(90deg, #D9C7A6 0%, #F8F3E8 34%, #EDE2CE 72%, #CDB792 100%);
-      box-shadow: 0 0 26px rgba(78, 56, 22, 0.28);
-      z-index: 7;
-      pointer-events: none;
-    }
-    .door-edge-pilaster-left {
-      left: 0;
-      border-right: 1.5px solid rgba(182, 146, 73, 0.72);
-      box-shadow: 0 0 26px rgba(78, 56, 22, 0.28), inset -3px 0 0 rgba(142, 31, 46, 0.26);
-    }
-    .door-edge-pilaster-right {
-      right: 0;
-      border-left: 1.5px solid rgba(182, 146, 73, 0.72);
-      box-shadow: 0 0 26px rgba(78, 56, 22, 0.28), inset 3px 0 0 rgba(142, 31, 46, 0.26);
-      background:
-        repeating-linear-gradient(180deg, rgba(182, 146, 73, 0.14) 0px, rgba(182, 146, 73, 0.14) 2px, transparent 2px, transparent 36px),
-        linear-gradient(270deg, #D9C7A6 0%, #F8F3E8 34%, #EDE2CE 72%, #CDB792 100%);
-    }
-
-    /* Top Royal Cornice & Cascading Floral Toran Swags Across Entire Width */
-    .door-top-decor {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: clamp(78px, 14vh, 128px);
-      z-index: 8;
-      pointer-events: none;
-      transition: opacity 0.6s ease, transform 0.8s ease;
-    }
-    #doorOverlay.doors-opening .door-top-decor {
-      opacity: 0;
-      transform: translateY(-28px);
-    }
-    .door-top-cornice {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 18px;
-      background: linear-gradient(180deg, #EFE5D3 0%, #FAF6EE 42%, #DFCFAF 88%, #BA9B5E 100%);
-      border-bottom: 1.5px solid rgba(142, 31, 46, 0.38);
-      box-shadow: 0 6px 18px rgba(74, 52, 20, 0.22);
-    }
-    .door-toran-svg {
-      position: absolute;
-      top: 6px;
-      left: 0;
-      right: 0;
-      width: 100%;
-      height: 100%;
-      filter: drop-shadow(0 8px 14px rgba(58, 42, 20, 0.22));
-    }
-
-    /* Hanging Full-Height Side Garlands (White Mogra, Blush, Powder Blue & Gold Bells) */
-    .door-side-garland {
-      position: absolute;
-      top: 12px;
-      height: clamp(58vh, 72vh, 80vh);
-      width: clamp(30px, 4.2vw, 54px);
-      z-index: 8;
-      pointer-events: none;
-      filter: drop-shadow(0 6px 12px rgba(62, 44, 20, 0.22));
-      transform-origin: top center;
-      animation: garlandSway 6.2s ease-in-out infinite;
-      transition: opacity 0.55s ease, transform 0.9s ease;
-    }
-    .door-side-garland-left { left: clamp(14px, 2vw, 32px); }
-    .door-side-garland-right { right: clamp(14px, 2vw, 32px); animation-delay: -2.9s; }
-    .door-side-garland-inner-left { left: clamp(46px, 6.2vw, 94px); height: clamp(40vh, 52vh, 58vh); animation-delay: -1.4s; opacity: 0.96; }
-    .door-side-garland-inner-right { right: clamp(46px, 6.2vw, 94px); height: clamp(40vh, 52vh, 58vh); animation-delay: -4.2s; opacity: 0.96; }
-    #doorOverlay.doors-opening .door-side-garland-left,
-    #doorOverlay.doors-opening .door-side-garland-inner-left {
-      opacity: 0;
-      transform: translateX(-48px);
-    }
-    #doorOverlay.doors-opening .door-side-garland-right,
-    #doorOverlay.doors-opening .door-side-garland-inner-right {
-      opacity: 0;
-      transform: translateX(48px);
-    }
-    @keyframes garlandSway {
-      0%, 100% { transform: rotate(-0.7deg); }
-      50% { transform: rotate(0.7deg); }
-    }
-
-    /* Lush Hand-Painted Watercolor Corner Bouquets (from rsvp-bg.jpg, paper made invisible via multiply) */
-    .door-corner-floral {
-      position: absolute;
-      width: clamp(180px, 24vw, 310px);
-      height: clamp(160px, 22vw, 275px);
-      z-index: 9;
-      pointer-events: none;
-      background-image: url('assets/rsvp-bg.jpg');
-      background-repeat: no-repeat;
-      background-size: 310% auto;
-      background-position: 0% 0%;
-      mix-blend-mode: multiply;
-      filter: contrast(1.06) saturate(1.08);
-      -webkit-mask-image: radial-gradient(ellipse 76% 78% at 18% 20%, #000 38%, transparent 86%);
-      mask-image: radial-gradient(ellipse 76% 78% at 18% 20%, #000 38%, transparent 86%);
-      transition: opacity 0.55s ease;
-    }
-    .door-corner-tl { top: -8px; left: -8px; }
-    .door-corner-tr { top: -8px; right: -8px; transform: scaleX(-1); }
-    .door-corner-bl { bottom: 16px; left: -8px; transform: scaleY(-1); }
-    .door-corner-br { bottom: 16px; right: -8px; transform: scale(-1, -1); }
-    #doorOverlay.doors-opening .door-corner-floral { opacity: 0; mix-blend-mode: normal; transition: opacity 0.18s ease; }
-
-    /* Crisp Frosted Ivory Nameplate Pill Below K|H Seal (no costly backdrop blur during 3D swing) */
-    .door-names-pill {
-      margin-top: 10px;
-      padding: 6px 22px;
-      border-radius: 999px;
-      background: rgba(252, 249, 242, 0.97);
-      border: 1.5px solid rgba(182, 146, 73, 0.72);
-      box-shadow:
-        0 8px 22px -6px rgba(64, 44, 14, 0.30),
-        inset 0 0 0 2px rgba(255, 252, 244, 0.92),
-        inset 0 0 0 3px rgba(142, 31, 46, 0.26);
-    }
-
-    /* Center Royal Welcome Crest & Captions */
+    /* Clean Template Typography — NO heavy pills, NO center K|H medallion */
     .door-caption-top {
       position: absolute;
-      top: clamp(20px, 4.2vh, 42px);
+      top: clamp(10px, 2.1vh, 24px);
       left: 0;
       right: 0;
       text-align: center;
-      z-index: 11;
+      z-index: 10;
       pointer-events: none;
-      transition: opacity 0.45s ease, transform 0.65s ease;
+      transition: opacity 0.38s ease, transform 0.52s ease;
     }
-    .door-top-badge {
-      display: inline-block;
-      padding: 9px 30px 11px;
-      border-radius: 999px;
-      background: rgba(252, 249, 242, 0.97);
-      border: 1.5px solid rgba(182, 146, 73, 0.64);
-      box-shadow:
-        0 12px 32px -12px rgba(64, 46, 18, 0.26),
-        inset 0 0 0 2.5px rgba(255, 252, 244, 0.9),
-        inset 0 0 0 3.5px rgba(142, 31, 46, 0.22);
+    .door-invited-text {
+      font-family: 'Alex Brush', 'Great Vibes', Georgia, serif;
+      font-size: clamp(2.15rem, 5.4vw, 3.65rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: 0.01em;
+      color: #8B6422;
+      text-shadow: 0 2px 12px rgba(255, 253, 246, 0.92), 0 0 20px rgba(255, 252, 244, 0.72);
     }
-
-    .door-center-seal {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 11;
-      pointer-events: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transition: opacity 0.42s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .door-seal-medallion {
-      width: clamp(104px, 14vw, 136px);
-      height: clamp(104px, 14vw, 136px);
-      border-radius: 999px;
-      background: radial-gradient(circle at 38% 30%, #FFFFFF 0%, #FBF6EA 62%, #EFE2C6 100%);
-      border: 2px solid rgba(182, 146, 73, 0.85);
-      box-shadow:
-        0 18px 46px -12px rgba(64, 44, 14, 0.38),
-        0 0 0 3.5px rgba(255, 251, 242, 0.88),
-        0 0 0 5px rgba(142, 31, 46, 0.38),
-        inset 0 2px 8px rgba(255, 255, 255, 0.9);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+    #doorOverlay.doors-opening .door-caption-top {
+      opacity: 0;
+      transform: translateY(-10px);
     }
 
     .door-caption-bottom {
       position: absolute;
-      bottom: clamp(46px, 7.6vh, 68px);
+      bottom: clamp(18px, 3.8vh, 42px);
       left: 0;
       right: 0;
       text-align: center;
-      z-index: 11;
+      z-index: 10;
       pointer-events: none;
-      transition: opacity 0.45s ease, transform 0.55s ease;
+      transition: opacity 0.34s ease, transform 0.48s ease;
     }
-    .door-open-pill {
+    .door-tap-text {
       pointer-events: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 30px;
-      border-radius: 999px;
-      background: rgba(253, 250, 243, 0.97);
-      border: 1.5px solid rgba(182, 146, 73, 0.72);
+      display: inline-block;
+      background: transparent;
+      border: 0;
+      padding: 8px 18px;
       color: #2B3E58;
-      box-shadow:
-        0 12px 30px -10px rgba(48, 36, 16, 0.32),
-        inset 0 0 0 2px rgba(255, 252, 244, 0.9),
-        inset 0 0 0 3px rgba(142, 31, 46, 0.24);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+      letter-spacing: 0.04em;
+      text-shadow: 0 1px 10px rgba(255, 253, 248, 0.96), 0 0 18px rgba(255, 252, 245, 0.85);
       cursor: pointer;
-      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+      animation: tapBreathe 2.6s ease-in-out infinite;
     }
-    .door-open-pill:hover {
-      background: #FFFFFF;
-      border-color: var(--crimson);
-      transform: translateY(-2px);
+    .door-tap-text:hover {
+      color: #8E1F2E;
     }
-
-    #doorOverlay.doors-opening .door-caption-top {
-      opacity: 0;
-      transform: translateY(-18px);
-      transition: opacity 0.85s ease, transform 0.95s ease;
-    }
-    #doorOverlay.doors-opening .door-center-seal {
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(1.16);
-      transition: opacity 0.78s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    @keyframes tapBreathe {
+      0%, 100% { opacity: 0.78; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-2px); }
     }
     #doorOverlay.doors-opening .door-caption-bottom {
       opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.78s ease, transform 0.9s ease;
-    }
-
-    .tap-pulse {
-      animation: softPulse 2.5s ease-in-out infinite;
-    }
-    @keyframes softPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.03); }
-    }
-
-    /* Full-Width Cream Marble Threshold & 14 Flickering Golden Brass Diyas */
-    .portal-threshold {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 30px;
-      background:
-        linear-gradient(180deg, #FBF7EE 0%, #EDE1CB 42%, #D4C09B 100%);
-      border-top: 1.5px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 -10px 28px rgba(72, 50, 18, 0.22);
-      z-index: 8;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-around;
-      padding: 0 clamp(24px, 5vw, 90px) 8px;
-      pointer-events: none;
-      transition: opacity 0.55s ease;
-    }
-    #doorOverlay.doors-opening .portal-threshold {
-      opacity: 0.72;
-    }
-
-    .diya {
-      position: relative;
-      width: 22px;
-      height: 9px;
-      border-radius: 3px 3px 10px 10px;
-      background: linear-gradient(180deg, #DFBF75 0%, #A87F32 62%, #7D5B1C 100%);
-      box-shadow: 0 3px 7px rgba(80, 52, 16, 0.34);
-    }
-    .diya-flame {
-      position: absolute;
-      left: 50%;
-      bottom: 7px;
-      width: 6px;
-      height: 13px;
-      transform: translateX(-50%);
-      border-radius: 50% 50% 35% 35%;
-      background: radial-gradient(ellipse at 50% 72%, #FFFFFF 0%, #FFE89E 42%, #F0AA42 88%, rgba(240, 170, 66, 0) 100%);
-      filter: drop-shadow(0 0 8px rgba(248, 198, 92, 0.98));
-      animation: flameFlicker 1.9s ease-in-out infinite alternate;
-      transform-origin: bottom center;
-    }
-    .diya:nth-child(2n) .diya-flame { animation-duration: 1.5s; animation-delay: -0.4s; }
-    .diya:nth-child(3n) .diya-flame { animation-duration: 2.2s; animation-delay: -0.9s; }
-    .diya-halo {
-      position: absolute;
-      left: 50%;
-      bottom: 2px;
-      width: 44px;
-      height: 26px;
-      transform: translateX(-50%);
-      background: radial-gradient(ellipse at center, rgba(255, 224, 134, 0.58) 0%, rgba(255, 224, 134, 0) 72%);
-      pointer-events: none;
-    }
-    @keyframes flameFlicker {
-      0% { transform: translateX(-50%) scale(0.94, 0.92) rotate(-2deg); }
-      50% { transform: translateX(-50%) scale(1.08, 1.12) rotate(1.5deg); }
-      100% { transform: translateX(-50%) scale(0.98, 1.0) rotate(-1deg); }
-    }
-    @media (max-width: 640px) {
-      .diya-extra { display: none; }
-      .door-side-garland-inner-left,
-      .door-side-garland-inner-right { display: none; }
+      transform: translateY(8px);
     }
 
     /* ===================================================================== */
@@ -598,7 +436,7 @@
       position: relative;
       isolation: isolate;
       min-height: 100svh;
-      background-color: #F4F7FC;
+      background-color: #F7F6F3;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -614,7 +452,7 @@
       background-size: cover;
       background-position: center bottom;
       background-repeat: no-repeat;
-      filter: saturate(1.32) contrast(1.09) brightness(1.01);
+      filter: saturate(1.20) contrast(1.05) brightness(1.01);
       transform: scale(1.02);
     }
     #home::after {
@@ -624,8 +462,9 @@
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 46% 36% at 88% 12%, rgba(255, 224, 152, 0.30) 0%, transparent 72%),
-        radial-gradient(ellipse 42% 32% at 10% 82%, rgba(212, 142, 148, 0.16) 0%, transparent 70%);
+        linear-gradient(180deg, #F7F6F3 0%, rgba(247, 246, 243, 0.55) 7%, rgba(247, 246, 243, 0) 20%, rgba(242, 246, 251, 0) 80%, rgba(242, 246, 251, 0.72) 93%, #F2F6FB 100%),
+        radial-gradient(ellipse 46% 36% at 88% 12%, rgba(255, 224, 152, 0.24) 0%, transparent 72%),
+        radial-gradient(ellipse 42% 32% at 10% 82%, rgba(212, 142, 148, 0.12) 0%, transparent 70%);
       animation: heroSunDrift 11s ease-in-out infinite alternate;
     }
     @keyframes heroSunDrift {
@@ -776,9 +615,9 @@
     #families {
       position: relative;
       background:
-        radial-gradient(ellipse 68% 44% at 16% 12%, rgba(255, 244, 222, 0.72) 0%, transparent 62%),
-        radial-gradient(ellipse 62% 40% at 86% 20%, rgba(244, 214, 218, 0.44) 0%, transparent 62%),
-        linear-gradient(180deg, #FBF8F3 0%, #E2EFFB 44%, #D2E5F7 100%);
+        radial-gradient(ellipse 68% 44% at 16% 14%, rgba(255, 245, 228, 0.56) 0%, transparent 62%),
+        radial-gradient(ellipse 62% 40% at 86% 22%, rgba(244, 218, 222, 0.32) 0%, transparent 62%),
+        linear-gradient(180deg, #F2F6FB 0%, #E6F0FA 42%, #D4E6F6 100%);
       overflow: hidden;
     }
     .families-terrace-wrap {
@@ -787,7 +626,7 @@
       line-height: 0;
     }
     .families-terrace-wrap img {
-      filter: saturate(1.30) contrast(1.09) brightness(1.01);
+      filter: saturate(1.18) contrast(1.05) brightness(1.01);
     }
     .families-terrace-wrap::before {
       content: "";
@@ -795,13 +634,24 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 22%;
-      background: linear-gradient(180deg, #D2E5F7 0%, rgba(210, 229, 247, 0) 100%);
+      height: 26%;
+      background: linear-gradient(180deg, #D4E6F6 0%, rgba(212, 230, 246, 0) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .families-terrace-wrap::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 28%;
+      background: linear-gradient(0deg, #F4F7FC 0%, rgba(244, 247, 252, 0.62) 42%, rgba(244, 247, 252, 0) 100%);
       z-index: 2;
       pointer-events: none;
     }
 
-    /* Schedule of Events Intro Banner — Enhanced Vivid Backdrop */
+    /* Schedule of Events Intro Banner — Harmonized Watercolor Backdrop */
     .events-intro-band {
       position: relative;
       isolation: isolate;
@@ -818,7 +668,7 @@
       background-size: cover;
       background-position: center center;
       background-repeat: no-repeat;
-      filter: saturate(1.34) contrast(1.10) brightness(1.01);
+      filter: saturate(1.18) contrast(1.05) brightness(1.02);
     }
     .events-intro-band::after {
       content: "";
@@ -826,7 +676,9 @@
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background: radial-gradient(ellipse 56% 64% at 50% 50%, rgba(255, 253, 247, 0.56) 0%, rgba(255, 253, 247, 0.14) 70%, transparent 100%);
+      background:
+        linear-gradient(180deg, #F4F7FC 0%, rgba(244, 247, 252, 0) 24%, rgba(220, 233, 245, 0) 72%, rgba(220, 233, 245, 0.88) 94%, #DCE9F5 100%),
+        radial-gradient(ellipse 56% 64% at 50% 50%, rgba(255, 253, 247, 0.56) 0%, rgba(255, 253, 247, 0.14) 70%, transparent 100%);
     }
     .events-intro-band > * {
       position: relative;
@@ -854,11 +706,10 @@
       isolation: isolate;
       overflow: hidden;
       background:
-        radial-gradient(ellipse 80% 34% at 50% 5%, rgba(255, 248, 232, 0.58) 0%, transparent 70%),
-        radial-gradient(ellipse 56% 36% at 10% 36%, rgba(244, 204, 210, 0.32) 0%, transparent 68%),
-        radial-gradient(ellipse 58% 36% at 90% 66%, rgba(250, 228, 178, 0.34) 0%, transparent 68%),
-        radial-gradient(ellipse 52% 28% at 50% 96%, rgba(164, 198, 232, 0.44) 0%, transparent 72%),
-        linear-gradient(180deg, #BCD6EE 0%, #CFE2F3 26%, #E7F0F9 54%, #CBDFF2 80%, #B4CEE8 100%);
+        radial-gradient(ellipse 80% 34% at 50% 5%, rgba(255, 250, 238, 0.44) 0%, transparent 70%),
+        radial-gradient(ellipse 56% 36% at 10% 36%, rgba(244, 212, 218, 0.24) 0%, transparent 68%),
+        radial-gradient(ellipse 58% 36% at 90% 66%, rgba(250, 232, 192, 0.26) 0%, transparent 68%),
+        linear-gradient(180deg, #DCE9F5 0%, #D4E5F5 24%, #E8F1FA 54%, #D2E3F3 82%, #C6DCEF 100%);
     }
 
     /* ===================================================================== */
@@ -1110,12 +961,12 @@
       box-shadow: 0 10px 22px -10px rgba(142, 31, 46, 0.56);
     }
 
-    /* Waterfront Blessing Band — Vivid Glowing Artwork */
+    /* Waterfront Blessing Band — Soft Seamless River Transition */
     .waterfront-band {
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      background-color: #DCE9F5;
+      background-color: #C6DCEF;
     }
     .waterfront-band::before {
       content: "";
@@ -1127,7 +978,7 @@
       background-size: cover;
       background-position: center bottom;
       background-repeat: no-repeat;
-      filter: saturate(1.36) contrast(1.12) brightness(1.02);
+      filter: saturate(1.20) contrast(1.06) brightness(1.01);
     }
     .waterfront-band::after {
       content: "";
@@ -1135,9 +986,9 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 22%;
+      height: 34%;
       z-index: 0;
-      background: linear-gradient(180deg, rgba(180, 206, 232, 0.22) 0%, rgba(180, 206, 232, 0) 100%);
+      background: linear-gradient(180deg, #C6DCEF 0%, rgba(198, 220, 239, 0.58) 42%, rgba(198, 220, 239, 0) 100%);
       pointer-events: none;
     }
     .waterfront-band > :not(.deckle-divider) {
@@ -1337,219 +1188,91 @@
   <div id="scrollProgress" aria-hidden="true"></div>
 
   <!-- ===================================================================== -->
-  <!-- 1. FULL-VIEWPORT PHOTOREALISTIC ROYAL PALACE DOUBLE DOORS             -->
+  <!-- 1. TEMPLATE-MATCHED TWILIGHT HAVELI OPENING GATE                      -->
   <!-- ===================================================================== -->
-  <div id="doorOverlay" role="dialog" aria-modal="true" aria-label="Tap to open the royal palace wedding doors">
-    <div id="portalStage" class="door-stage-full" role="button" tabindex="0" aria-label="Tap the palace doors to open the wedding invitation">
-      <!-- Luminous expanding champagne-ivory sunlight glow flowing out through opening doors -->
-      <div id="doorSunGlow" aria-hidden="true"></div>
-      <!-- Glowing center seam right between both carved ivory doors -->
-      <div class="door-light-seam" aria-hidden="true"></div>
+  <div id="doorOverlay" role="dialog" aria-modal="true" aria-label="Tap to open the haveli wedding doors">
+    <div id="portalStage" class="portal-stage" role="button" tabindex="0" aria-label="Tap the doors to open the wedding invitation">
+      <div class="portal-frame">
+        <!-- Master photorealistic archway + open golden candlelit marigold courtyard -->
+        <img src="assets/gate-portal.jpg" alt="" class="portal-bg-img" decoding="async" />
 
-      <!-- MASSIVE LEFT 3D PHOTOREALISTIC ROYAL PALACE DOOR -->
-      <div class="palace-door palace-door-left" aria-hidden="true">
-        <img src="assets/door-royal-left.jpg" alt="" class="door-photo" />
-        <div class="door-bevel-tint"></div>
-      </div>
+        <!-- Subtle alive candlelight shimmer along the 9 threshold diyas -->
+        <div class="portal-diya-shimmer" aria-hidden="true"></div>
 
-      <!-- MASSIVE RIGHT 3D PHOTOREALISTIC ROYAL PALACE DOOR (Mirrored Symmetry) -->
-      <div class="palace-door palace-door-right" aria-hidden="true">
-        <img src="assets/door-royal-left.jpg" alt="" class="door-photo" />
-        <div class="door-bevel-tint"></div>
+        <!-- Exact doorway opening inside the carved lintel, marigold jambs, and diyas -->
+        <div class="portal-doorway" aria-hidden="true">
+          <div class="portal-courtyard-glow"></div>
+
+          <!-- Left Antique Dark-Wood Floral Haveli Door Leaf (swings inward) -->
+          <div class="haveli-door haveli-door-left">
+            <img src="assets/gate-door-left.jpg" alt="" class="haveli-door-img" decoding="async" />
+          </div>
+
+          <!-- Right Antique Dark-Wood Floral Haveli Door Leaf (mirrored, swings inward) -->
+          <div class="haveli-door haveli-door-right">
+            <img src="assets/gate-door-left.jpg" alt="" class="haveli-door-img" decoding="async" />
+          </div>
+
+          <!-- Glowing warm golden vertical seam between the closed double doors -->
+          <div class="door-light-seam"></div>
+        </div>
       </div>
     </div>
 
-    <!-- Flanking Full-Height Carved Ivory Marble Pilasters -->
-    <div class="door-edge-pilaster door-edge-pilaster-left" aria-hidden="true"></div>
-    <div class="door-edge-pilaster door-edge-pilaster-right" aria-hidden="true"></div>
+    <!-- Top Golden Cursive Script (exact template match) -->
+    <div class="door-caption-top px-4">
+      <p class="door-invited-text">You're invited</p>
+    </div>
 
-    <!-- Top Full-Width Carved Cornice & Regal Antique-Gold Bell / Pearl Toran -->
-    <div class="door-top-decor" aria-hidden="true">
-      <div class="door-top-cornice"></div>
-      <svg class="door-toran-svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
-        <defs>
-          <radialGradient id="mogra3D" cx="35%" cy="30%" r="70%">
-            <stop offset="0%" stop-color="#FFFFFF"/>
-            <stop offset="65%" stop-color="#F6EFE2"/>
-            <stop offset="100%" stop-color="#D6C29E"/>
-          </radialGradient>
-          <linearGradient id="goldBellGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#8C6820"/>
-            <stop offset="40%" stop-color="#E7C97E"/>
-            <stop offset="70%" stop-color="#BA923E"/>
-            <stop offset="100%" stop-color="#7D5C1B"/>
-          </linearGradient>
-        </defs>
-        <!-- Double antique-gold filigree festoon chains -->
-        <path d="M0 14 Q180 76 360 18 Q540 82 720 20 Q900 82 1080 18 Q1260 76 1440 14" fill="none" stroke="url(#goldBellGrad)" stroke-width="2.2"/>
-        <path d="M0 10 Q180 62 360 12 Q540 68 720 14 Q900 68 1080 12 Q1260 62 1440 10" fill="none" stroke="#DFC384" stroke-width="1" stroke-dasharray="3 4"/>
-        <!-- Delicate 3D pearl & mogra beads along the scalloped swag with tiny crimson accents -->
-        <g fill="url(#mogra3D)">
-          <circle cx="90" cy="40" r="4.5"/><circle cx="135" cy="49" r="5"/><circle cx="180" cy="52" r="5.5"/><circle cx="225" cy="49" r="5"/><circle cx="270" cy="40" r="4.5"/>
-          <circle cx="450" cy="43" r="4.5"/><circle cx="495" cy="53" r="5"/><circle cx="540" cy="56" r="5.5"/><circle cx="585" cy="53" r="5"/><circle cx="630" cy="43" r="4.5"/>
-          <circle cx="810" cy="43" r="4.5"/><circle cx="855" cy="53" r="5"/><circle cx="900" cy="56" r="5.5"/><circle cx="945" cy="53" r="5"/><circle cx="990" cy="43" r="4.5"/>
-          <circle cx="1170" cy="40" r="4.5"/><circle cx="1215" cy="49" r="5"/><circle cx="1260" cy="52" r="5.5"/><circle cx="1305" cy="49" r="5"/><circle cx="1350" cy="40" r="4.5"/>
-        </g>
-        <g fill="#8E1F2E" opacity="0.88">
-          <circle cx="112" cy="45" r="2.2"/><circle cx="157" cy="51" r="2.2"/><circle cx="202" cy="51" r="2.2"/><circle cx="247" cy="45" r="2.2"/>
-          <circle cx="472" cy="49" r="2.2"/><circle cx="517" cy="55" r="2.2"/><circle cx="562" cy="55" r="2.2"/><circle cx="607" cy="49" r="2.2"/>
-          <circle cx="832" cy="49" r="2.2"/><circle cx="877" cy="55" r="2.2"/><circle cx="922" cy="55" r="2.2"/><circle cx="967" cy="49" r="2.2"/>
-          <circle cx="1192" cy="45" r="2.2"/><circle cx="1237" cy="51" r="2.2"/><circle cx="1282" cy="51" r="2.2"/><circle cx="1327" cy="45" r="2.2"/>
-        </g>
-        <!-- Sculpted hanging brass temple bells & pearl drops -->
-        <g>
-          <line x1="180" y1="56" x2="180" y2="82" stroke="#A68236" stroke-width="1.2"/>
-          <circle cx="180" cy="68" r="3" fill="url(#mogra3D)"/>
-          <path d="M173 94 Q175 81 180 80 Q185 81 187 94 Z" fill="url(#goldBellGrad)"/>
-          <circle cx="180" cy="96" r="2.2" fill="#9E7628"/>
+    <!-- Bottom Italic Serif Tap Prompt (exact template match) -->
+    <div class="door-caption-bottom px-4">
+      <button id="openDoorsBtn" type="button" class="door-tap-text">
+        Tap the doors to open
+      </button>
+    </div>
+  </div>
 
-          <line x1="360" y1="20" x2="360" y2="56" stroke="#A68236" stroke-width="1.2"/>
-          <circle cx="360" cy="36" r="3.4" fill="url(#mogra3D)"/>
-          <path d="M352 69 Q354 55 360 54 Q366 55 368 69 Z" fill="url(#goldBellGrad)"/>
-          <circle cx="360" cy="71" r="2.4" fill="#9E7628"/>
-
-          <line x1="540" y1="60" x2="540" y2="86" stroke="#A68236" stroke-width="1.2"/>
-          <circle cx="540" cy="72" r="3" fill="url(#mogra3D)"/>
-          <path d="M533 98 Q535 85 540 84 Q545 85 547 98 Z" fill="url(#goldBellGrad)"/>
-          <circle cx="540" cy="100" r="2.2" fill="#9E7628"/>
-
-          <line x1="900" y1="60" x2="900" y2="86" stroke="#A68236" stroke-width="1.2"/>
-          <circle cx="900" cy="72" r="3" fill="url(#mogra3D)"/>
-          <path d="M893 98 Q895 85 900 84 Q905 85 907 98 Z" fill="url(#goldBellGrad)"/>
-          <circle cx="900" cy="100" r="2.2" fill="#9E7628"/>
-
-          <line x1="1080" y1="20" x2="1080" y2="56" stroke="#A68236" stroke-width="1.2"/>
-          <circle cx="1080" cy="36" r="3.4" fill="url(#mogra3D)"/>
-          <path d="M1072 69 Q1074 55 1080 54 Q1086 55 1088 69 Z" fill="url(#goldBellGrad)"/>
-          <circle cx="1080" cy="71" r="2.4" fill="#9E7628"/>
-
-          <line x1="1260" y1="56" x2="1260" y2="82" stroke="#A68236" stroke-width="1.2"/>
-          <circle cx="1260" cy="68" r="3" fill="url(#mogra3D)"/>
-          <path d="M1253 94 Q1255 81 1260 80 Q1265 81 1267 94 Z" fill="url(#goldBellGrad)"/>
-          <circle cx="1260" cy="96" r="2.2" fill="#9E7628"/>
-        </g>
+  <!-- ===================================================================== -->
+  <!-- 1B. OPENING WELCOME COUPLE PORTRAIT (Template Archway Sunset Terrace) -->
+  <!-- ===================================================================== -->
+  <section id="welcome" aria-label="Welcome to the wedding of Kavita Yadav and Hemant Yadav">
+    <div class="welcome-sky-copy max-w-2xl mx-auto">
+      <p class="font-serif-ed text-base sm:text-xl tracking-[0.06em] text-[#F5EFE2] drop-shadow-[0_2px_10px_rgba(14,24,48,0.65)]">
+        Welcome to the wedding of
+      </p>
+      <h1 class="welcome-name-script mt-2 text-[3.1rem] sm:text-[4.6rem] md:text-[5.2rem]">
+        Kavita Yadav
+      </h1>
+      <p class="font-serif-ed italic text-xl sm:text-2xl text-[#F2D99B] leading-none -my-1 drop-shadow-[0_2px_8px_rgba(14,24,48,0.6)]">
+        &amp;
+      </p>
+      <p class="welcome-name-script text-[3.1rem] sm:text-[4.6rem] md:text-[5.2rem]">
+        Hemant Yadav
+      </p>
+      <!-- Delicate gold & crimson lotus divider echoing the template -->
+      <svg viewBox="0 0 280 34" class="w-44 sm:w-56 h-7 sm:h-8 mx-auto mt-2 drop-shadow-[0_2px_8px_rgba(14,24,48,0.55)]" aria-hidden="true">
+        <path d="M18 17 C44 17, 58 9, 78 17 C94 23, 110 15, 126 17" fill="none" stroke="#E5C57B" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M262 17 C236 17, 222 9, 202 17 C186 23, 170 15, 154 17" fill="none" stroke="#E5C57B" stroke-width="1.3" stroke-linecap="round"/>
+        <circle cx="52" cy="18" r="2.8" fill="#E5A94E"/>
+        <circle cx="76" cy="13" r="3.4" fill="#A8293A"/>
+        <circle cx="106" cy="19" r="3" fill="#D59A45"/>
+        <circle cx="228" cy="18" r="2.8" fill="#E5A94E"/>
+        <circle cx="204" cy="13" r="3.4" fill="#A8293A"/>
+        <circle cx="174" cy="19" r="3" fill="#D59A45"/>
+        <path d="M140 4 C146 9, 152 12, 152 17 C152 22, 146 25, 140 30 C134 25, 128 22, 128 17 C128 12, 134 9, 140 4 Z" fill="#FFFBF0" stroke="#E5C57B" stroke-width="1.2"/>
+        <path d="M140 9 C142.5 13, 143.5 17, 140 22 C136.5 17, 137.5 13, 140 9 Z" fill="#9E2434"/>
+        <circle cx="140" cy="19" r="1.4" fill="#F0D38C"/>
       </svg>
     </div>
 
-    <!-- Slender Shaded Pearl & Brass Temple-Bell Side Strands (Refined Royal Jewelry Accent) -->
-    <svg class="door-side-garland door-side-garland-left" viewBox="0 0 36 340" aria-hidden="true">
-      <line x1="18" y1="0" x2="18" y2="298" stroke="#B69249" stroke-width="1.3"/>
-      <g fill="url(#mogra3D)">
-        <circle cx="18" cy="24" r="5"/><circle cx="18" cy="54" r="4.5"/><circle cx="18" cy="84" r="5.5"/><circle cx="18" cy="116" r="4.5"/>
-        <circle cx="18" cy="148" r="5.5"/><circle cx="18" cy="180" r="4.5"/><circle cx="18" cy="212" r="5.5"/><circle cx="18" cy="244" r="4.5"/><circle cx="18" cy="274" r="5"/>
-      </g>
-      <g fill="#C9A252">
-        <circle cx="18" cy="39" r="2.3"/><circle cx="18" cy="69" r="2.3"/><circle cx="18" cy="100" r="2.3"/><circle cx="18" cy="132" r="2.3"/>
-        <circle cx="18" cy="164" r="2.3"/><circle cx="18" cy="196" r="2.3"/><circle cx="18" cy="228" r="2.3"/><circle cx="18" cy="259" r="2.3"/>
-      </g>
-      <path d="M9 318 Q12 296 18 294 Q24 296 27 318 Z" fill="url(#goldBellGrad)"/>
-      <circle cx="18" cy="321" r="3" fill="#9A7225"/>
-    </svg>
-    <svg class="door-side-garland door-side-garland-inner-left" viewBox="0 0 28 240" aria-hidden="true">
-      <line x1="14" y1="0" x2="14" y2="205" stroke="#C5A258" stroke-width="1"/>
-      <g fill="url(#mogra3D)">
-        <circle cx="14" cy="26" r="4"/><circle cx="14" cy="62" r="4.5"/><circle cx="14" cy="98" r="4"/><circle cx="14" cy="134" r="4.5"/><circle cx="14" cy="170" r="4"/>
-      </g>
-      <path d="M7 222 Q9 204 14 202 Q19 204 21 222 Z" fill="url(#goldBellGrad)"/>
-      <circle cx="14" cy="224" r="2.4" fill="#9A7225"/>
-    </svg>
-
-    <svg class="door-side-garland door-side-garland-right" viewBox="0 0 36 340" aria-hidden="true">
-      <line x1="18" y1="0" x2="18" y2="298" stroke="#B69249" stroke-width="1.3"/>
-      <g fill="url(#mogra3D)">
-        <circle cx="18" cy="24" r="5"/><circle cx="18" cy="54" r="4.5"/><circle cx="18" cy="84" r="5.5"/><circle cx="18" cy="116" r="4.5"/>
-        <circle cx="18" cy="148" r="5.5"/><circle cx="18" cy="180" r="4.5"/><circle cx="18" cy="212" r="5.5"/><circle cx="18" cy="244" r="4.5"/><circle cx="18" cy="274" r="5"/>
-      </g>
-      <g fill="#C9A252">
-        <circle cx="18" cy="39" r="2.3"/><circle cx="18" cy="69" r="2.3"/><circle cx="18" cy="100" r="2.3"/><circle cx="18" cy="132" r="2.3"/>
-        <circle cx="18" cy="164" r="2.3"/><circle cx="18" cy="196" r="2.3"/><circle cx="18" cy="228" r="2.3"/><circle cx="18" cy="259" r="2.3"/>
-      </g>
-      <path d="M9 318 Q12 296 18 294 Q24 296 27 318 Z" fill="url(#goldBellGrad)"/>
-      <circle cx="18" cy="321" r="3" fill="#9A7225"/>
-    </svg>
-    <svg class="door-side-garland door-side-garland-inner-right" viewBox="0 0 28 240" aria-hidden="true">
-      <line x1="14" y1="0" x2="14" y2="205" stroke="#C5A258" stroke-width="1"/>
-      <g fill="url(#mogra3D)">
-        <circle cx="14" cy="26" r="4"/><circle cx="14" cy="62" r="4.5"/><circle cx="14" cy="98" r="4"/><circle cx="14" cy="134" r="4.5"/><circle cx="14" cy="170" r="4"/>
-      </g>
-      <path d="M7 222 Q9 204 14 202 Q19 204 21 222 Z" fill="url(#goldBellGrad)"/>
-      <circle cx="14" cy="224" r="2.4" fill="#9A7225"/>
-    </svg>
-
-    <!-- All-Four-Corners Hand-Painted Watercolor Rose & Dusty-Blue Bouquets (real rsvp-bg art!) -->
-    <div class="door-corner-floral door-corner-tl" aria-hidden="true"></div>
-    <div class="door-corner-floral door-corner-tr" aria-hidden="true"></div>
-    <div class="door-corner-floral door-corner-bl" aria-hidden="true"></div>
-    <div class="door-corner-floral door-corner-br" aria-hidden="true"></div>
-
-    <!-- Top Script Invitation Pill -->
-    <div class="door-caption-top px-4">
-      <div class="door-top-badge">
-        <p class="font-hindi text-[11px] sm:text-xs tracking-[0.22em] text-[#8E1F2E]">॥ श्री गणेशाय नमः ॥</p>
-        <p class="font-script-ornate text-3xl sm:text-5xl text-[#9A742E] leading-tight">You're invited</p>
-      </div>
+    <!-- Bottom Scroll Down Cue on Ivory Marble Fade -->
+    <div class="welcome-scroll-cue">
+      <a href="#home" class="inline-flex flex-col items-center gap-0.5 text-[#5D523E] hover:text-[#1E4388] transition-colors">
+        <span class="font-script text-2xl sm:text-3xl leading-none">Scroll down</span>
+        <i data-lucide="chevron-down" class="w-4 h-4"></i>
+      </a>
     </div>
-
-    <!-- Center Royal Antique-Gold K|H Laurel Seal Medallion -->
-    <div id="doorCenterSeal" class="door-center-seal">
-      <div class="door-seal-medallion">
-        <svg viewBox="0 0 120 120" class="w-4/5 h-4/5" aria-hidden="true">
-          <g fill="none" stroke="#B69249" stroke-width="1.3" stroke-linecap="round">
-            <path d="M40 94 C18 82 14 48 34 26"/>
-            <path d="M80 94 C102 82 106 48 86 26"/>
-          </g>
-          <g fill="#C8A559">
-            <ellipse cx="24" cy="70" rx="5.2" ry="2.2" transform="rotate(-38 24 70)"/>
-            <ellipse cx="20" cy="56" rx="5.4" ry="2.2" transform="rotate(-12 20 56)"/>
-            <ellipse cx="22" cy="41" rx="5.2" ry="2.1" transform="rotate(20 22 41)"/>
-            <ellipse cx="30" cy="29" rx="4.8" ry="2" transform="rotate(42 30 29)"/>
-            <ellipse cx="96" cy="70" rx="5.2" ry="2.2" transform="rotate(38 96 70)"/>
-            <ellipse cx="100" cy="56" rx="5.4" ry="2.2" transform="rotate(12 100 56)"/>
-            <ellipse cx="98" cy="41" rx="5.2" ry="2.1" transform="rotate(-20 98 41)"/>
-            <ellipse cx="90" cy="29" rx="4.8" ry="2" transform="rotate(-42 90 29)"/>
-          </g>
-          <path d="M51 22 L55 15 L60 19.5 L65 15 L69 22" fill="none" stroke="#B69249" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-          <line x1="60" y1="42" x2="60" y2="78" stroke="#B69249" stroke-width="1.2"/>
-          <text x="41" y="68" text-anchor="middle" fill="#2B3E58" font-family="Cormorant Garamond, Georgia, serif" font-size="27" font-weight="600">K</text>
-          <text x="79" y="68" text-anchor="middle" fill="#2B3E58" font-family="Cormorant Garamond, Georgia, serif" font-size="27" font-weight="600">H</text>
-          <path d="M60 99 C57 96 55 93 57.5 91.5 C59 90.6 60 92 60 92 C60 92 61 90.6 62.5 91.5 C65 93 63 96 60 99Z" fill="#8E1F2E"/>
-        </svg>
-      </div>
-      <p class="door-names-pill font-display text-[11px] sm:text-xs font-medium uppercase tracking-[0.26em] text-[#2B3E58]">
-        Kavita &amp; Hemant
-      </p>
-    </div>
-
-    <!-- Bottom Open Doors Pill Prompt -->
-    <div class="door-caption-bottom px-4">
-      <button id="openDoorsBtn" type="button" class="door-open-pill tap-pulse font-serif-ed italic text-base sm:text-lg tracking-wide">
-        <span class="text-[#8E1F2E] text-xs">✦</span>
-        <span>Tap the doors to open</span>
-        <span class="text-[#8E1F2E] text-xs">✦</span>
-      </button>
-    </div>
-
-    <!-- Full-Width Cream Marble Threshold & 14 Flickering Golden Brass Diyas -->
-    <div class="portal-threshold" aria-hidden="true">
-      <span class="diya"><span class="diya-halo"></span><span class="diya-flame"></span></span>
-      <span class="diya"><span class="diya-halo"></span><span class="diya-flame"></span></span>
-      <span class="diya diya-extra"><span class="diya-halo"></span><span class="diya-flame"></span></span>
-      <span class="diya"><span class="diya-halo"></span><span class="diya-flame"></span></span>
-      <span class="diya diya-extra"><span class="diya-halo"></span><span class="diya-flame"></span></span>
-      <span class="diya"><span class="diya-halo"></span><span class="diya-flame"></span></span>
-      <span class="diya diya-extra"><span class="diya-halo"></span><span class="diya-flame"></span></span>
-      <span class="diya diya-extra"><span class="diya-halo"></span><span class="diya-flame"></span></span>
-      <span class="diya"><span class="diya-halo"></span><span class="diya-flame"></span></span>
-      <span class="diya diya-extra"><span class="diya-halo"></span><span class="diya-flame"></span></span>
-      <span class="diya"><span class="diya-halo"></span><span class="diya-flame"></span></span>
-      <span class="diya diya-extra"><span class="diya-halo"></span><span class="diya-flame"></span></span>
-      <span class="diya"><span class="diya-halo"></span><span class="diya-flame"></span></span>
-      <span class="diya"><span class="diya-halo"></span><span class="diya-flame"></span></span>
-    </div>
-
-    <!-- Continuous Floating Petals & Blossoms over Full-Viewport Royal Doors -->
-    <canvas id="doorFloralCanvas" aria-hidden="true"></canvas>
-  </div>
+  </section>
 
   <!-- ===================================================================== -->
   <!-- 2. HERO SECTION — FLORAL ARCH WATERCOLOR INVITATION (Ref-opening.mp4) -->
@@ -1810,7 +1533,7 @@
     <div class="deckle-divider -mt-8 sm:-mt-10 bg-transparent" aria-hidden="true">
       <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
         <path d="M0,28 L38,19 L74,29 L118,14 L158,26 L206,12 L248,25 L292,16 L342,28 L388,10 L432,24 L478,16 L526,27 L572,11 L618,22 L666,14 L718,29 L768,13 L812,24 L860,15 L912,28 L964,11 L1012,25 L1062,15 L1112,26 L1162,12 L1210,27 L1258,15 L1308,26 L1358,14 L1404,24 L1440,18 L1440,60 L0,60 Z" fill="#FFFDF8" opacity="0.78"/>
-        <path d="M0,34 L42,24 L82,36 L126,20 L170,32 L214,19 L258,31 L306,22 L352,34 L398,17 L446,30 L492,22 L540,33 L586,18 L632,29 L680,21 L730,34 L780,19 L826,31 L874,22 L924,33 L976,18 L1026,31 L1076,22 L1124,33 L1174,19 L1222,33 L1272,22 L1322,32 L1370,21 L1412,30 L1440,25 L1440,60 L0,60 Z" fill="#BCD6EE"/>
+        <path d="M0,34 L42,24 L82,36 L126,20 L170,32 L214,19 L258,31 L306,22 L352,34 L398,17 L446,30 L492,22 L540,33 L586,18 L632,29 L680,21 L730,34 L780,19 L826,31 L874,22 L924,33 L976,18 L1026,31 L1076,22 L1124,33 L1174,19 L1222,33 L1272,22 L1322,32 L1370,21 L1412,30 L1440,25 L1440,60 L0,60 Z" fill="#DCE9F5"/>
       </svg>
     </div>
 
@@ -1969,7 +1692,7 @@
     <div id="blessings" class="waterfront-band pt-16 pb-24 sm:pt-24 sm:pb-32 px-5 sm:px-8 relative">
       <div class="deckle-divider" aria-hidden="true" style="transform: scaleY(-1);">
         <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
-          <path d="M0,30 L45,16 L90,28 L138,14 L184,26 L232,12 L280,25 L328,15 L378,29 L426,13 L474,26 L522,14 L570,27 L618,12 L666,24 L714,15 L762,28 L810,13 L858,25 L906,14 L954,28 L1002,12 L1050,25 L1098,14 L1146,27 L1194,13 L1242,26 L1290,15 L1338,28 L1386,14 L1440,22 L1440,60 L0,60 Z" fill="#B4CEE8"/>
+          <path d="M0,30 L45,16 L90,28 L138,14 L184,26 L232,12 L280,25 L328,15 L378,29 L426,13 L474,26 L522,14 L570,27 L618,12 L666,24 L714,15 L762,28 L810,13 L858,25 L906,14 L954,28 L1002,12 L1050,25 L1098,14 L1146,27 L1194,13 L1242,26 L1290,15 L1338,28 L1386,14 L1440,22 L1440,60 L0,60 Z" fill="#C6DCEF"/>
         </svg>
       </div>
       <div class="max-w-xl mx-auto reveal text-center">
@@ -2237,8 +1960,9 @@
     // Shared Raag Bhupali / Yaman Root (C4/G4) + Courtyard Reverb
     // =========================================================================
     const CHAPTER_META = {
-      home:     { label: 'Shehnai & Tanpura',    key: 'shehnai' },
-      families: { label: 'Bansuri & Piano',      key: 'bansuri' },
+      welcome:   { label: 'Shehnai & Tanpura',    key: 'shehnai' },
+      home:      { label: 'Shehnai & Tanpura',    key: 'shehnai' },
+      families:  { label: 'Bansuri & Piano',      key: 'bansuri' },
       events:    { label: 'Santoor & Soft Tabla', key: 'santoor' },
       blessings: { label: 'Cinematic Strings',    key: 'strings' }
     };
@@ -2915,7 +2639,7 @@
     // ---- SCROLL PROGRESS, SECTION MUSIC SPY & REVEALS ----
     function initScrollBehaviors() {
       const progress = document.getElementById('scrollProgress');
-      const sections = ['home', 'families', 'events', 'blessings'].map(id => document.getElementById(id));
+      const sections = ['welcome', 'home', 'families', 'events', 'blessings'].map(id => document.getElementById(id));
       let scrollRaf = false;
       window.addEventListener('scroll', () => {
         if (scrollRaf) return;
@@ -3094,36 +2818,39 @@
       }
     }
 
-    // ---- SLOW ROYAL DOOR OPENING CHOREOGRAPHY + FLOWING SUNLIT GLOW ----
+    // ---- CINEMATIC DOLLY-IN HAVELI GATE OPENING → WELCOME PORTRAIT ----
     function openPalaceDoors() {
       const overlay = document.getElementById('doorOverlay');
       if (floralDoorOpened || overlay.classList.contains('doors-opening')) return;
       if (floralDoorBurstFn) floralDoorBurstFn();
+      // 1. Fade out captions immediately; both wooden doors swing wide inward at 0.28s
       overlay.classList.add('doors-opening');
-      document.body.classList.add('hero-revealing');
       document.body.classList.remove('doors-locked');
 
+      // 2. Start deep cinematic camera dolly-in straight through the open archway
+      //    overlapping smoothly with the second half of the inward door swing
+      setTimeout(() => {
+        overlay.classList.add('doors-dolly');
+      }, 780);
+
+      // 3. Crossfade into #welcome (always scrolled to top 0,0!) right as the camera arrives inside the glowing courtyard
       let faded = false;
-      function finishFade() {
+      function beginReveal() {
         if (faded) return;
         faded = true;
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        document.body.classList.add('welcome-revealed', 'hero-revealing');
         overlay.classList.add('doors-fadeout');
-        setTimeout(() => { overlay.style.display = 'none'; }, 840);
+        setTimeout(() => { overlay.style.display = 'none'; }, 960);
       }
 
-      // Wait until the slow 2.05s carved palace door swing completes, then dissolve softly
-      const leftDoor = overlay.querySelector('.palace-door-left');
-      if (leftDoor) {
-        leftDoor.addEventListener('transitionend', e => {
-          if (e.propertyName === 'transform') setTimeout(finishFade, 80);
-        }, { once: true });
-      }
-      // Generous fallback timer matching the royal swing
-      setTimeout(finishFade, 2400);
+      setTimeout(beginReveal, 2050);
     }
 
     // ---- INITIALIZE ----
     document.addEventListener('DOMContentLoaded', () => {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      window.scrollTo({ top: 0, behavior: 'auto' });
       startCountdown();
       initScratchCards();
       initFloralEngine();
